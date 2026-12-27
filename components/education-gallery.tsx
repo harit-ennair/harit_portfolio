@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { EducationPhoto } from "@/data/education-photos";
 import { getAssetPath } from "@/lib/assets";
@@ -34,14 +34,11 @@ export function EducationGallery({
     dialog.current?.showModal();
   }
 
-  const changePhoto = useCallback(
-    (dir: number) => {
-      if (!photos) return;
-      setDirection(dir);
-      setSelected((index) => (index + dir + photos.length) % photos.length);
-    },
-    [photos]
-  );
+  function changePhoto(dir: number) {
+    if (!photos?.length) return;
+    setDirection(dir);
+    setSelected(index => (index + dir + photos.length) % photos.length);
+  }
 
   const slideVariants = {
     enter: (dir: number) => ({
@@ -64,6 +61,7 @@ export function EducationGallery({
       role="group"
       aria-label={`${title} photo gallery`}
     >
+      <noscript><details><summary>Browse {photos.length} photos</summary>{photos.map(photo => <p key={photo.src}><a href={photo.src}>{photo.alt}</a></p>)}</details></noscript>
       <div className="education-gallery-grid">
         {photos.slice(0, 3).map((photo, index) => (
           <motion.button

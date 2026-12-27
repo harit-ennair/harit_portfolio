@@ -135,7 +135,7 @@ function NavLink({
               left: 0,
               right: 0,
               height: 2,
-              background: "#6632d0",
+              background: "var(--orange)",
               borderRadius: 1,
             }}
             initial={reduceMotion ? false : { opacity: 0 }}

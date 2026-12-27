@@ -1,61 +1,13 @@
-"use client";
+import { Braces, PanelsTopLeft, Database, Wrench, PencilRuler } from "lucide-react";
 
-import { motion, useReducedMotion } from "motion/react";
-import {
-  staggerContainer,
-  staggerFadeUp,
-  duration,
-  viewport,
-} from "@/lib/animations";
+const icons = [Braces, PanelsTopLeft, Database, Wrench, PencilRuler];
 
-interface SkillGroup {
-  title: string;
-  items: string[];
-}
-
-interface Props {
-  groups: SkillGroup[];
-}
-
-export function SkillBadges({ groups }: Props) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <>
-      {groups.map((group) => (
-        <div className="skill-row" key={group.title}>
-          <h3>{group.title}</h3>
-          <motion.div
-            className="skill-badge-group"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport.default}
-          >
-            {group.items.map((item) => (
-              <motion.span
-                key={item}
-                className="skill-badge"
-                variants={staggerFadeUp}
-                whileHover={
-                  reduceMotion
-                    ? undefined
-                    : {
-                        y: -2,
-                      }
-                }
-                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
-                transition={{
-                  duration: duration.buttonHover,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-              >
-                {item}
-              </motion.span>
-            ))}
-          </motion.div>
-        </div>
-      ))}
-    </>
-  );
+export function SkillBadges({ groups, highlighted }: { groups: { title: string; items: string[] }[]; highlighted: string[] }) {
+  return <>{groups.map((group, index) => {
+    const Icon = icons[index] ?? Braces;
+    return <div className="skill-row" key={group.title}>
+      <h3><Icon size={18} aria-hidden="true" />{group.title}</h3>
+      <div className="skill-badge-group">{group.items.map(item => <span className={highlighted.includes(item) ? "skill-badge skill-badge-main" : "skill-badge"} key={item}>{item}</span>)}</div>
+    </div>;
+  })}</>;
 }

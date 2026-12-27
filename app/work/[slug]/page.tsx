@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, CodeXml } from "lucide-react";
+import { CaseMotion } from "@/components/case-motion";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { caseStudies } from "@/data/case-studies";
+import { profile, projects } from "@/data/portfolio";
+import { getAssetPath } from "@/lib/assets";
+import styles from "./case-study.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) return {};
+  const url = `/work/${slug}/`;
+  return {
+    title: project.name,
+    description: project.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${project.name} | ${profile.name}`,
+      description: project.description,
+      type: "article",
+      url,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` }],
+    },
+  };
+}
+
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const index = projects.findIndex((item) => item.slug === slug);
+  const project = projects[index];
+  const study = caseStudies[slug];
+  if (!project || !study) notFound();
+  const next = projects[(index + 1) % projects.length];
+
+  return (
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <header className="site-header">
+        <div className={`wrap nav-layout ${styles.nav}`}>
+          <Link className="brand" href="/" aria-label={`${profile.name}, home`}>
+            HARIT<br />ENNAIR<span>.</span>
+          </Link>
+          <Link className={styles.back} href="/#projects"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <main id="main" className={`wrap ${styles.page}`}>
+        <CaseMotion />
+        <div className={styles.intro}>
+          <div>
+            <p className={styles.label}>{project.type}</p>
+            <h1 className="type-mask"><span>{project.name}</span></h1>
+          </div>
+          <div>
+            <p className={styles.lead}>{study.problem}</p>
+            <div className={styles.actions}>
+              {study.links.map((link) => (
+                <a key={link.url} className={styles.primary} href={link.url} target="_blank" rel="noreferrer">
+                  <CodeXml size={18} aria-hidden="true" /> {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <Image className={styles.cover} src={getAssetPath(project.image.src)} width={project.image.width} height={project.image.height} alt={project.image.alt} preload />
+
+        <dl className={styles.facts}>
+          {study.facts.map((fact) => (
+            <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+          ))}
+        </dl>
+
+        <section className={styles.block} data-case-block aria-labelledby="flow">
+          <h2 id="flow">How it works</h2>
+          <ol className={styles.flow}>
+            {study.flow.map((step) => <li key={step.title} data-case-item><h3>{step.title}</h3><p>{step.text}</p></li>)}
+          </ol>
+        </section>
+
+        <section className={styles.block} data-case-block aria-labelledby="decisions">
+          <h2 id="decisions">Key decisions</h2>
+          <div className={styles.decisions}>
+            {study.decisions.map((item) => <article key={item.title} data-case-item><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          </div>
+        </section>
+
+        {study.figure && (
+          <figure className={styles.figure} data-case-figure>
+            <Image src={getAssetPath(study.figure.src)} width={study.figure.width} height={study.figure.height} alt={study.figure.alt} />
+            <figcaption>{study.figure.caption}</figcaption>
+          </figure>
+        )}
+
+        <section className={styles.block} data-case-block aria-labelledby="stack">
+          <h2 id="stack">Stack</h2>
+          <ul className={styles.tags}>{project.tags.map((tag) => <li key={tag} data-case-item>{tag}</li>)}</ul>
+        </section>
+
+        <section className={styles.block} data-case-block aria-labelledby="next">
+          <h2 id="next">What I would improve</h2>
+          <ul className={styles.improve}>{study.next.map((item) => <li key={item} data-case-item>{item}</li>)}</ul>
+        </section>
+
+        <Link className={styles.nextProject} href={`/work/${next.slug}/`}>
+          <span>Next project</span>
+          <strong>{next.name}</strong>
+          <ArrowRight size={36} aria-hidden="true" />
+        </Link>
+      </main>
+
+      <footer className="site-footer">
+        <div className="wrap footer-inner">
+          <Link href="/">{profile.name}<span>.</span></Link>
+          <p>{profile.role} · Casablanca</p>
+          <a href={`mailto:${profile.email}`}>Get in touch</a>
+        </div>
+      </footer>
+    </>
+  );
+}

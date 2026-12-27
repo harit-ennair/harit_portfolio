@@ -1,84 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("theme");
-    const initial = stored === "dark" ? "dark" : "light";
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-    if (initial === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+    const root = document.documentElement;
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme();
+      return;
     }
-  }, []);
+    // The new theme opens as a circle from the button.
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add("theme-switching");
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 450, easing: "cubic-bezier(.77, 0, .175, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => {});
+    transition.finished.finally(() => root.classList.remove("theme-switching"));
+  }
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("theme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+  function applyTheme() {
+    const root = document.documentElement;
+    const next = root.classList.toggle("dark") ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // The current tab can still switch themes when storage is unavailable.
     }
-  };
-
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        className={`theme-toggle ${className}`}
-        aria-label="Toggle theme"
-      >
-        <span style={{ width: 18, height: 18, display: "inline-block" }} />
-      </button>
-    );
   }
 
   return (
-    <motion.button
-      type="button"
-      className={`theme-toggle ${className}`}
-      onClick={toggleTheme}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      whileTap={{ scale: 0.9 }}
-      whileHover={{ scale: 1.05 }}
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        {theme === "dark" ? (
-          <motion.span
-            key="sun"
-            initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            style={{ display: "grid", placeItems: "center" }}
-          >
-            <Sun size={18} strokeWidth={2} />
-          </motion.span>
-        ) : (
-          <motion.span
-            key="moon"
-            initial={{ rotate: 90, scale: 0.5, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: -90, scale: 0.5, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            style={{ display: "grid", placeItems: "center" }}
-          >
-            <Moon size={18} strokeWidth={2} />
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </motion.button>
+    <button type="button" className={`theme-toggle ${className}`} onClick={toggleTheme}>
+      <Moon className="when-light" size={18} aria-hidden="true" />
+      <Sun className="when-dark" size={18} aria-hidden="true" />
+      <span className="sr-only when-light">Switch to dark theme</span>
+      <span className="sr-only when-dark">Switch to light theme</span>
+    </button>
   );
 }

@@ -1,7 +1,10 @@
-import { ExternalLink } from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getAssetPath } from "@/lib/assets";
+import { MotionDirector } from "@/components/motion-director";
 import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/hero-section";
-import { ProjectCard } from "@/components/project-card";
+import { SelectedWork } from "@/components/selected-work";
 import { AnimatedSection } from "@/components/animated-section";
 import { AnimatedTimeline } from "@/components/animated-timeline";
 import { SkillBadges } from "@/components/skill-badges";
@@ -9,24 +12,44 @@ import { ContactSection } from "@/components/contact-section";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { EducationGallery } from "@/components/education-gallery";
 import { educationPhotos } from "@/data/education-photos";
+import { siteUrl } from "@/lib/site";
 import {
   education,
   experience,
+  mainStack,
   profile,
-  projects,
   skillGroups,
 } from "@/data/portfolio";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: `${siteUrl}/`,
+  image: `${siteUrl}/harit-ennair.webp`,
+  address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
+  sameAs: [profile.github, profile.linkedin],
+  knowsAbout: mainStack,
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       <ScrollProgress />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <Navbar />
       <main id="main">
-        <HeroSection />
+        <MotionDirector />
+        <div className="hero-surface"><HeroSection /></div>
 
         <section id="about" className="about section wrap">
           <AnimatedSection direction="left" className="section-rail">
@@ -45,10 +68,10 @@ export default function Home() {
               <span className="line-stroke" />
             </AnimatedSection>
             <div className="about-columns">
+              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair" /></figure>
               <AnimatedSection delay={0.1}>
                 <p className="about-lead">
-                  I turn complex requirements into clear, useful digital
-                  experiences.
+                  {["I turn complex", "requirements into", "clear, useful digital", "experiences."].map(line => <span className="type-mask" key={line}><span data-about-line>{line} </span></span>)}
                 </p>
               </AnimatedSection>
               <AnimatedSection delay={0.2} className="body-copy">
@@ -64,52 +87,37 @@ export default function Home() {
               </AnimatedSection>
               <AnimatedSection delay={0.3}>
                 <p className="about-note">
-                  20+ web &amp; software projects
-                  <br />
-                  Agile / Scrum collaboration
+                  <span>20+ web &amp; software projects</span>
+                  <span>Agile / Scrum collaboration</span>
                 </p>
               </AnimatedSection>
             </div>
           </div>
         </section>
 
-        <section id="projects" className="work section">
-          <div className="wrap">
-            <AnimatedSection className="section-heading">
-              <span>Selected work</span>
+        <SelectedWork />
+
+        <section id="skills" className="skills section">
+          <div className="wrap skills-layout">
+            <AnimatedSection className="skills-heading">
+              <span>03 / Skills</span>
               <h2>
-                BUILT WITH
+                TOOLS &amp;
                 <br />
-                PURPOSE.
+                SKILLS.
               </h2>
-              <p>A closer look at the systems and applications I’ve built.</p>
+              <p>The highlighted technologies are the ones behind the projects above.</p>
             </AnimatedSection>
-            <div className="project-list">
-              {projects.map((project, index) => (
-                <ProjectCard
-                  key={project.name}
-                  project={project}
-                  index={index}
-                />
-              ))}
+            <div className="skills-list"><span className="skill-divider" aria-hidden="true" />
+              <SkillBadges groups={skillGroups} highlighted={mainStack} />
             </div>
-            <AnimatedSection className="projects-footer">
-              <span>Explore more of my work</span>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub profile <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            </AnimatedSection>
           </div>
         </section>
 
         <section id="experience" className="resume section wrap">
           <AnimatedSection direction="left" className="section-rail">
             <span>Experience</span>
-            <span>02 / Practice</span>
+            <span>04 / Practice</span>
           </AnimatedSection>
           <div className="section-content">
             <AnimatedSection className="section-topline">
@@ -158,23 +166,6 @@ export default function Home() {
                   ))}
                 </AnimatedTimeline>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="skills" className="skills section">
-          <div className="wrap skills-layout">
-            <AnimatedSection className="skills-heading">
-              <span>Capabilities</span>
-              <h2>
-                TOOLS FOR
-                <br />
-                THE TASK.
-              </h2>
-              <p>A versatile toolkit for considered, end-to-end solutions.</p>
-            </AnimatedSection>
-            <div className="skills-list">
-              <SkillBadges groups={skillGroups} />
             </div>
           </div>
         </section>

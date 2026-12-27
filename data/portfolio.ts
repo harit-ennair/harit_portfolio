@@ -5,13 +5,15 @@ export const profile = {
   email: "harit.enn@gmail.com",
   github: "https://github.com/harit-ennair",
   linkedin: "https://www.linkedin.com/in/harit-ennair/",
+  /** Put the PDF in public/ and write its path here, e.g. "/harit-ennair-cv.pdf". The CV buttons appear once this is set. */
+  cv: "",
 };
 
 export const navigation = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -32,24 +34,27 @@ export const experience = [
 
 export const projects = [
   {
-    name: "SupplyChainX", type: "Backend engineering", description: "A modular RESTful backend for supply chain management, connecting procurement, production, and distribution.",
-    details: "Built with role-based access, JWT, Spring AOP, DTOs and mappers, Hibernate, centralized exception handling, automated tests, and CI.",
-    tags: ["Java 17", "Spring Boot 3", "MySQL", "Spring Security", "JWT", "Docker", "GitHub Actions", "SonarQube", "JaCoCo"],
-    url: "https://github.com/harit-ennair/SupplyChainX", visual: "supply",
+    slug: "supplychainx", name: "SupplyChainX", type: "Backend engineering", description: "A modular RESTful backend for supply chain management, connecting procurement, production, and distribution.",
+    tags: ["Java 17", "Spring Boot 3", "MySQL", "Spring Security", "JWT", "MapStruct", "Docker", "GitHub Actions", "JaCoCo"],
+    url: "https://github.com/harit-ennair/SupplyChainX", 
+    image: { src: "/projects/supply-flow.webp", width: 1524, height: 798, alt: "Diagram of the SupplyChainX flow: supply order, production order, customer order, and delivery." },
   },
   {
-    name: "Aptiv Quiz Application", type: "Full-stack application", description: "A platform for managing technical assessments, with multi-role authentication, quiz management, and progress dashboards.",
-    details: "An internal application designed to make the assessment process more straightforward for the people using it.",
+    slug: "aptiv-quiz", name: "Aptiv Quiz Application", type: "Full-stack application", description: "A platform for managing technical assessments, with multi-role authentication, quiz management, and progress dashboards.",
     tags: ["Laravel", "PHP", "MySQL", "Blade", "JavaScript"],
-    url: "https://github.com/harit-ennair/Aptiv_Quiz_Application", visual: "quiz",
+    url: "https://github.com/harit-ennair/Aptiv_Quiz_Application", 
+    image: { src: "/projects/aptiv-login.webp", width: 1100, height: 688, alt: "Administrator sign-in page of the Aptiv quiz application." },
   },
   {
-    name: "Inspire Environment", type: "Backend engineering", description: "A Spring Boot application for managing students, staff, activities, and attendance.",
-    details: "Includes authentication and role management, with a Java backend and MySQL database.",
-    tags: ["Java 17", "Spring Boot", "Spring Security", "Spring Data JPA", "MySQL", "JWT", "Docker"],
-    url: "https://github.com/harit-ennair/Inspire-Environment", visual: "inspire",
+    slug: "inspire-environment", name: "Inspire Environment", type: "Full-stack application", description: "A Spring Boot and Angular application for managing students, staff, activities, and attendance.",
+    tags: ["Java 17", "Spring Boot", "Angular", "TypeScript", "Spring Security", "Spring Data JPA", "MySQL", "JWT", "Docker"],
+    url: "https://github.com/harit-ennair/Inspire-Environment", 
+    image: { src: "/projects/inspire-login.webp", width: 1100, height: 688, alt: "Sign-in page of the Inspire Environment application." },
   },
 ];
+
+/** Highlighted in the skills section: the technologies behind the projects above. */
+export const mainStack = ["Java", "Spring Boot", "Angular", "Laravel", "MySQL", "Docker"];
 
 export const skillGroups = [
   { title: "Backend", items: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "PHP", "Laravel", "REST APIs", "MVC"] },

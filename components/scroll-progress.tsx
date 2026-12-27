@@ -22,7 +22,7 @@ export function ScrollProgress() {
         left: 0,
         right: 0,
         height: 2,
-        background: "linear-gradient(90deg, #2563eb, #a855f7, #ef4444)",
+        background: "var(--orange)",
         transformOrigin: "left",
         scaleX,
         zIndex: 100,

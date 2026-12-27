@@ -7,11 +7,10 @@ import {
   useTransform,
   useSpring,
 } from "motion/react";
+import Image from "next/image";
 import {
   useCallback,
-  useEffect,
   useRef,
-  useState,
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
@@ -21,6 +20,8 @@ import {
   isTouchDevice,
 } from "@/lib/animations";
 import { HeroRadarRings } from "@/components/hero-radar-rings";
+import { profile } from "@/data/portfolio";
+import { getAssetPath } from "@/lib/assets";
 
 /* ── Headline lines for staggered reveal ──────────────────────── */
 const headlineLines: { text: string; shifted: boolean }[] = [
@@ -36,7 +37,7 @@ const labelItems: { content: ReactNode; bold?: boolean }[] = [
   {
     content: (
       <>
-        Full-Stack
+        Full-Stack{" "}
         <br />
         Web Developer
       </>
@@ -147,27 +148,7 @@ function AccentEnhanced({
         transition={{ duration: 0.75, delay: 0.15, ease: ease.out }}
       >
         <span className="accent-orbit" />
-        <motion.span
-          className="accent-cross"
-          animate={reduceMotion ? undefined : { rotate: 360 }}
-          transition={
-            reduceMotion
-              ? undefined
-              : {
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-              }
-          }
-          style={{ display: "inline-block" }}
-        >
-          ✳
-        </motion.span>
-        <span className="accent-caption">
-          FROM IDEA
-          <br />
-          TO INTERFACE
-        </span>
+        <Image className="accent-portrait" src={getAssetPath("/harit-portrait.webp")} width={800} height={800} alt="" preload />
       </motion.div>
     </div>
   );
@@ -179,13 +160,7 @@ function AccentEnhanced({
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const [isTouch, setIsTouch] = useState(false);
-
-  useEffect(() => {
-    setIsTouch(isTouchDevice());
-  }, []);
-
-  const disableMouseEffects = !!reduceMotion || isTouch;
+  const disableMouseEffects = !!reduceMotion;
 
   /* ── Mouse tracking for gradient + accent parallax ────────── */
   const rawMouseX = useMotionValue(0);
@@ -211,12 +186,12 @@ export function HeroSection() {
   const gradientBg = useTransform(
     [gradientX, gradientY],
     ([gx, gy]: number[]) =>
-      `radial-gradient(ellipse at ${gx}% ${gy}%, rgba(99,70,235,0.045) 0%, transparent 60%)`,
+      `radial-gradient(ellipse at ${gx}% ${gy}%, rgba(255,75,22,0.045) 0%, transparent 60%)`,
   );
 
   const handleMouseMove = useCallback(
     (e: ReactMouseEvent<HTMLElement>) => {
-      if (disableMouseEffects) return;
+      if (disableMouseEffects || isTouchDevice()) return;
       const rect = sectionRef.current?.getBoundingClientRect();
       if (!rect) return;
       rawMouseX.set(e.clientX - rect.left - rect.width / 2);
@@ -237,7 +212,6 @@ export function HeroSection() {
       <div className="hero-grid" aria-hidden="true" />
 
       {/* Animated gradient overlay following mouse */}
-      {!disableMouseEffects && (
         <motion.div
           aria-hidden="true"
           style={{
@@ -245,10 +219,10 @@ export function HeroSection() {
             inset: 0,
             pointerEvents: "none",
             background: gradientBg,
+            display: disableMouseEffects ? "none" : undefined,
             zIndex: 0,
           }}
         />
-      )}
 
       {/* ── Hero label (staggered) ─────────────────────────── */}
       <motion.div
@@ -296,11 +270,12 @@ export function HeroSection() {
           animate="visible"
         >
           <p>
-            I&apos;m Harit, a full-stack web developer building reliable
-            applications that bring good ideas to life.
+            I&apos;m Harit, a full-stack developer. I build web applications
+            with Java, Spring Boot, Angular, and Laravel.
           </p>
           <div className="hero-actions">
             <a href="#projects">View projects</a>
+            {profile.cv && <a href={getAssetPath(profile.cv)} download>Download CV</a>}
             <a href="#contact">Get in touch</a>
           </div>
         </motion.div>
@@ -314,9 +289,9 @@ export function HeroSection() {
       />
 
       {/* ── Scroll indicator ──────────────────────────────── */}
-      {!reduceMotion && (
         <motion.div
           className="scroll-indicator"
+          style={{ display: reduceMotion ? "none" : undefined }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.2, duration: 0.6 }}
@@ -327,7 +302,7 @@ export function HeroSection() {
             height="28"
             viewBox="0 0 20 28"
             fill="none"
-            animate={scrollBounce}
+            animate={reduceMotion ? undefined : scrollBounce}
           >
             <path
               d="M10 4 L10 20 M4 15 L10 22 L16 15"
@@ -338,7 +313,6 @@ export function HeroSection() {
             />
           </motion.svg>
         </motion.div>
-      )}
     </section>
   );
 }
