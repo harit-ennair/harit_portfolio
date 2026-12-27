@@ -374,29 +374,91 @@ button {
 .hero-accent {
   aspect-ratio: 1;
   position: relative;
-  background: var(--gradient);
-  overflow: hidden;
-  color: white;
+  container-type: inline-size;
+  isolation: isolate;
+  background: #ff4b16;
+  color: #171717;
   margin-top: 1.5rem;
   z-index: 1
 }
 
-.accent-orbit {
+/* Layer centers sit at 20%, 50%, and 80% of the square; the rail joins the first to the last. */
+.stack-layer {
   position: absolute;
-  width: 68%;
-  aspect-ratio: 1;
-  right: -4%;
-  top: 6%;
-  border-radius: 50%;
-  border: 1px solid #ffffffb5
+  left: 9cqi;
+  top: 10%;
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 15cqi
 }
 
-.accent-portrait {
+.stack-layer:nth-child(3) {
+  top: 40%
+}
+
+.stack-layer:nth-child(4) {
+  top: 70%
+}
+
+.stack-layer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #171717;
+  transform: translateY(-50%)
+}
+
+.stack-layer small,
+.stack-layer strong {
+  display: block
+}
+
+.stack-layer small {
+  font-size: max(.6875rem, 5.2cqi);
+  font-weight: 550;
+  line-height: 1.3
+}
+
+.stack-layer strong {
+  font-size: 12.5cqi;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  white-space: nowrap
+}
+
+.stack-rail {
+  position: absolute;
+  left: calc(9cqi + 3.5cqi - 1px);
+  top: 20%;
+  bottom: 20%;
+  z-index: 1;
+  width: 2px;
+  background: #171717
+}
+
+.stack-pulse {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover
+  z-index: 1
+}
+
+.stack-pulse::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%)
 }
 
 /* Sections Layout */
@@ -1884,10 +1946,16 @@ section[id] { scroll-margin-top: 100px; }
 .theme-toggle { transition: border-color .2s ease, color .2s ease, transform .16s cubic-bezier(.23,1,.32,1); }
 .clock-hand { transform-origin: 100px 100px; }
 @media (prefers-reduced-motion: no-preference) {
-  .accent-portrait { animation: portrait-rise 1s .2s cubic-bezier(.23,1,.32,1) both; }
+  .stack-layer { animation: layer-in .7s .3s cubic-bezier(.23,1,.32,1) both; }
+  .stack-layer:nth-child(3) { animation-delay: .4s; }
+  .stack-layer:nth-child(4) { animation-delay: .5s; }
+  .stack-rail { animation: rail-in .8s .4s cubic-bezier(.23,1,.32,1) both; transform-origin: top; }
+  .stack-pulse { animation: request 5s 1.4s cubic-bezier(.65,0,.35,1) infinite; }
   .clock-sweep .clock-hand { animation: hand-sweep 1.2s cubic-bezier(.23,1,.32,1); }
 }
-@keyframes portrait-rise { from { transform: translateY(100%); } }
+@keyframes layer-in { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes rail-in { from { transform: scaleY(0); } }
+@keyframes request { 0%, 8% { transform: none; } 22%, 28% { transform: translateY(50%); } 42%, 56% { transform: translateY(100%); } 70%, 76% { transform: translateY(50%); } 90%, 100% { transform: none; } }
 @keyframes hand-sweep { from { transform: rotate(0deg); } }
 .theme-switching *, .theme-switching body { transition: none !important; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

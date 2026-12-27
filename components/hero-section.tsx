@@ -7,7 +7,6 @@ import {
   useTransform,
   useSpring,
 } from "motion/react";
-import Image from "next/image";
 import {
   useCallback,
   useRef,
@@ -29,6 +28,13 @@ const headlineLines: { text: string; shifted: boolean }[] = [
   { text: "CODE.", shifted: false },
   { text: "MEANINGFUL", shifted: true },
   { text: "EXPERIENCES.", shifted: true },
+];
+
+/* ── Layers shown in the hero square ──────────────────────────── */
+const stackLayers = [
+  { role: "Interface", name: "Angular" },
+  { role: "API", name: "Spring Boot" },
+  { role: "Database", name: "MySQL" },
 ];
 
 /* ── Label entries for staggered reveal ───────────────────────── */
@@ -147,8 +153,14 @@ function AccentEnhanced({
         }
         transition={{ duration: 0.75, delay: 0.15, ease: ease.out }}
       >
-        <span className="accent-orbit" />
-        <Image className="accent-portrait" src={getAssetPath("/harit-portrait.webp")} width={800} height={800} alt="" preload />
+        {/* A request travels from the interface to the database and back. */}
+        <span className="stack-rail"><span className="stack-pulse" /></span>
+        {stackLayers.map((layer) => (
+          <span className="stack-layer" key={layer.name}>
+            <small>{layer.role}</small>
+            <strong>{layer.name}</strong>
+          </span>
+        ))}
       </motion.div>
     </div>
   );
