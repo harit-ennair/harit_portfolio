@@ -1964,8 +1964,9 @@ section[id] { scroll-margin-top: 100px; }
 .background-grid { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --grid-line: rgba(0, 0, 0, .04); background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px; }
 .dark .background-grid { --grid-line: rgba(255, 255, 255, .045); }
 .background-grid canvas { display: block; opacity: .7; }
-.hero-surface, .dark .hero-surface, section.skills, .dark section.skills { background: transparent; }
-.hero-grid { display: none; }
+section.skills, .dark section.skills { background: transparent; }
+/* The hero has its own orbits, so it covers the moving grid. */
+.hero-surface, .dark .hero-surface { background: var(--paper); }
 @media (max-width: 760px) { .background-grid canvas { opacity: .5; } }
 @media print { .background-grid { display: none; } }
 
