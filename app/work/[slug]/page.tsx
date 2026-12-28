@@ -4,10 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CodeXml } from "lucide-react";
 import { CaseMotion } from "@/components/case-motion";
+import { JsonLd } from "@/components/json-ld";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { caseStudies } from "@/data/case-studies";
 import { profile, projects } from "@/data/portfolio";
 import { getAssetPath } from "@/lib/assets";
+import { projectJsonLd } from "@/lib/structured-data";
 import styles from "./case-study.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,13 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
   const url = `/work/${slug}/`;
+  const description = `${project.description} Case study by ${profile.name}.`;
   return {
-    title: project.name,
-    description: project.description,
+    title: project.seoTitle,
+    description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${project.name} | ${profile.name}`,
-      description: project.description,
+      title: `${project.seoTitle} | ${profile.name}`,
+      description,
+      siteName: profile.name,
+      locale: "en_US",
       type: "article",
       url,
       images: [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` }],
@@ -47,6 +52,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={projectJsonLd(project)} />
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header">
         <div className={`wrap nav-layout ${styles.nav}`}>

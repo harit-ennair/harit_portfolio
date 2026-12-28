@@ -3,7 +3,7 @@
   --sheet: #faf8f8;
   --type: #161515;
   --rule: #817e7d;
-  background: var(--sheet);
+  background: transparent;
   color: var(--type);
   overflow: clip;
 }

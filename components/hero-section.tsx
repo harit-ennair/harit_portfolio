@@ -237,7 +237,7 @@ export function HeroSection() {
         />
 
       {/* ── Hero label (staggered) ─────────────────────────── */}
-      <motion.div
+      <motion.h1
         className="hero-label"
         variants={reduceMotion ? undefined : labelStagger}
         initial={reduceMotion ? undefined : "hidden"}
@@ -249,15 +249,16 @@ export function HeroSection() {
             variants={reduceMotion ? undefined : labelItem}
             style={item.bold ? { fontWeight: 750 } : undefined}
           >
-            {item.bold ? <strong>{item.content}</strong> : item.content}
+            {item.bold ? <strong>{item.content}</strong> : item.content}{" "}
           </motion.span>
         ))}
-      </motion.div>
+      </motion.h1>
 
       {/* ── Hero main (headline + bottom) ──────────────────── */}
       <div className="hero-main">
         {/* Cinematic staggered headline */}
-        <motion.h1
+        <motion.p
+          className="hero-headline"
           variants={reduceMotion ? undefined : cinematicStagger}
           initial={reduceMotion ? undefined : "hidden"}
           animate="visible"
@@ -269,10 +270,10 @@ export function HeroSection() {
               variants={reduceMotion ? undefined : cinematicLine}
               style={{ display: "block" }}
             >
-              {line.text}
+              {line.text}{" "}
             </motion.span>
           ))}
-        </motion.h1>
+        </motion.p>
 
         {/* Bottom section — paragraph + CTAs */}
         <motion.div

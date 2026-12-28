@@ -34,19 +34,19 @@ export const experience = [
 
 export const projects = [
   {
-    slug: "supplychainx", name: "SupplyChainX", type: "Backend engineering", description: "A modular RESTful backend for supply chain management, connecting procurement, production, and distribution.",
+    slug: "supplychainx", name: "SupplyChainX", seoTitle: "SupplyChainX: Spring Boot supply chain API", type: "Backend engineering", description: "A modular RESTful backend for supply chain management, connecting procurement, production, and distribution.",
     tags: ["Java 17", "Spring Boot 3", "MySQL", "Spring Security", "JWT", "MapStruct", "Docker", "GitHub Actions", "JaCoCo"],
     url: "https://github.com/harit-ennair/SupplyChainX", 
     image: { src: "/projects/supply-flow.webp", width: 1524, height: 798, alt: "Diagram of the SupplyChainX flow: supply order, production order, customer order, and delivery." },
   },
   {
-    slug: "aptiv-quiz", name: "Aptiv Quiz Application", type: "Full-stack application", description: "A platform for managing technical assessments, with multi-role authentication, quiz management, and progress dashboards.",
+    slug: "aptiv-quiz", name: "Aptiv Quiz Application", seoTitle: "Aptiv Quiz: Laravel assessment platform", type: "Full-stack application", description: "A platform for managing technical assessments, with multi-role authentication, quiz management, and progress dashboards.",
     tags: ["Laravel", "PHP", "MySQL", "Blade", "JavaScript"],
     url: "https://github.com/harit-ennair/Aptiv_Quiz_Application", 
     image: { src: "/projects/aptiv-login.webp", width: 1100, height: 688, alt: "Administrator sign-in page of the Aptiv quiz application." },
   },
   {
-    slug: "inspire-environment", name: "Inspire Environment", type: "Full-stack application", description: "A Spring Boot and Angular application for managing students, staff, activities, and attendance.",
+    slug: "inspire-environment", name: "Inspire Environment", seoTitle: "Inspire Environment: Spring Boot and Angular app", type: "Full-stack application", description: "A Spring Boot and Angular application for managing students, staff, activities, and attendance.",
     tags: ["Java 17", "Spring Boot", "Angular", "TypeScript", "Spring Security", "Spring Data JPA", "MySQL", "JWT", "Docker"],
     url: "https://github.com/harit-ennair/Inspire-Environment", 
     image: { src: "/projects/inspire-login.webp", width: 1100, height: 688, alt: "Sign-in page of the Inspire Environment application." },

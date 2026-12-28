@@ -254,7 +254,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-label, .hero-label span, .hero h1, .hero h1 span, .hero-bottom {
+  .hero-label, .hero-label span, .hero .hero-headline, .hero .hero-headline span, .hero-bottom {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
@@ -298,19 +298,19 @@ button {
   z-index: 1
 }
 
-.hero h1 {
+.hero .hero-headline {
   font-size: clamp(3.5rem, 5.7vw, 6rem);
   font-weight: 800;
   line-height: .87;
   letter-spacing: -.075em
 }
 
-.hero h1 span {
+.hero .hero-headline span {
   display: block;
   white-space: nowrap
 }
 
-.hero h1 .headline-shift {
+.hero .hero-headline .headline-shift {
   margin-left: 13%
 }
 
@@ -993,7 +993,7 @@ button {
     gap: 2rem
   }
 
-  .hero h1 {
+  .hero .hero-headline {
     font-size: clamp(3rem, 5.6vw, 5rem)
   }
 
@@ -1117,7 +1117,7 @@ button {
     grid-row: 2
   }
 
-  .hero h1 {
+  .hero .hero-headline {
     font-size: clamp(3rem, 9vw, 5rem)
   }
 
@@ -1195,12 +1195,12 @@ button {
     font-size: .8125rem
   }
 
-  .hero h1 {
+  .hero .hero-headline {
     font-size: clamp(2.05rem, 8.9vw, 3.4rem);
     letter-spacing: -.065em
   }
 
-  .hero h1 .headline-shift {
+  .hero .hero-headline .headline-shift {
     margin-left: 9%
   }
 
@@ -1959,3 +1959,22 @@ section[id] { scroll-margin-top: 100px; }
 @keyframes hand-sweep { from { transform: rotate(0deg); } }
 .theme-switching *, .theme-switching body { transition: none !important; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Site-wide background: sections stay transparent so the moving grid shows through */
+.background-grid { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --grid-line: rgba(0, 0, 0, .04); background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px; }
+.dark .background-grid { --grid-line: rgba(255, 255, 255, .045); }
+.background-grid canvas { display: block; opacity: .7; }
+.hero-surface, .dark .hero-surface, section.skills, .dark section.skills { background: transparent; }
+.hero-grid { display: none; }
+@media (max-width: 760px) { .background-grid canvas { opacity: .5; } }
+@media print { .background-grid { display: none; } }
+
+/* FAQ */
+.faq-list { margin-top: clamp(2.5rem, 5vw, 5rem); }
+.faq-item { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1rem 3rem; padding: 1.7rem 0; border-top: 1px solid var(--line); }
+.faq-item h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -.015em; }
+.faq-item p { max-width: 62ch; color: var(--muted); line-height: 1.7; }
+.faq-item a { display: inline-block; margin-top: .75rem; font-size: .9375rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.faq-item a:hover { color: var(--accent-ink); }
+@media (max-width: 760px) { .faq-item { grid-template-columns: 1fr; } }
+.hero .hero-label { font-weight: 400; }

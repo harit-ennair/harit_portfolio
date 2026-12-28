@@ -8,40 +8,26 @@ import { SelectedWork } from "@/components/selected-work";
 import { AnimatedSection } from "@/components/animated-section";
 import { AnimatedTimeline } from "@/components/animated-timeline";
 import { SkillBadges } from "@/components/skill-badges";
+import { FaqSection } from "@/components/faq-section";
+import { JsonLd } from "@/components/json-ld";
 import { ContactSection } from "@/components/contact-section";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { EducationGallery } from "@/components/education-gallery";
 import { educationPhotos } from "@/data/education-photos";
-import { siteUrl } from "@/lib/site";
+import { homeJsonLd } from "@/lib/structured-data";
 import {
   education,
   experience,
   mainStack,
-  profile,
   skillGroups,
 } from "@/data/portfolio";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.role,
-  url: `${siteUrl}/`,
-  image: `${siteUrl}/harit-ennair.webp`,
-  address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
-  sameAs: [profile.github, profile.linkedin],
-  knowsAbout: mainStack,
-};
-
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={homeJsonLd()} />
       <ScrollProgress />
       <a href="#main" className="skip-link">
         Skip to content
@@ -68,7 +54,7 @@ export default function Home() {
               <span className="line-stroke" />
             </AnimatedSection>
             <div className="about-columns">
-              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair" /></figure>
+              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair, full-stack web developer in Casablanca" /></figure>
               <AnimatedSection delay={0.1}>
                 <p className="about-lead">
                   {["I turn complex", "requirements into", "clear, useful digital", "experiences."].map(line => <span className="type-mask" key={line}><span data-about-line>{line} </span></span>)}
@@ -169,6 +155,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <FaqSection />
 
         <ContactSection />
       </main>
