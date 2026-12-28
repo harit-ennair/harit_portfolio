@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <noscript><style>{`.hero-label span, .hero-headline span, .hero-bottom { opacity: 1 !important; transform: none !important; filter: none !important; } #projects button, .theme-toggle, .mobile-menu, .education-gallery-grid, .education-gallery-link { display: none; } @media (max-width:760px) { .site-header {height:auto;position:static} .nav-layout {flex-wrap:wrap;gap:.7rem;padding-block:1rem} .desktop-nav {display:flex;flex-wrap:wrap;gap:.75rem;margin:0} }`}</style></noscript>
+        <noscript><style>{`#projects button, .theme-toggle, .mobile-menu, .education-gallery-grid, .education-gallery-link { display: none; } @media (max-width:760px) { .site-header {height:auto;position:static} .nav-layout {flex-wrap:wrap;gap:.7rem;padding-block:1rem} .desktop-nav {display:flex;flex-wrap:wrap;gap:.75rem;margin:0} }`}</style></noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);if(t==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`,

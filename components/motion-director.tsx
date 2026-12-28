@@ -10,16 +10,16 @@ export function MotionDirector() {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const items = gsap.utils.toArray<HTMLElement>;
-      const entrance = { duration: .9, ease: "power3.out" };
-      const trigger = (element: Element) => ({ trigger: element, start: "top 94%", once: true });
+      const entrance = { duration: .5, ease: "power3.out" };
+      const trigger = (element: Element) => ({ trigger: element, start: "top 98%", once: true });
       for (const block of items("[data-reveal]")) {
-        gsap.from(block, {...entrance, y: 12, opacity: .1, delay: Number(block.dataset.reveal), scrollTrigger: trigger(block)});
+        gsap.from(block, {...entrance, y: 12, opacity: .4, delay: Number(block.dataset.reveal) * .4, scrollTrigger: trigger(block)});
       }
       gsap.from(".identity-photo img", {...entrance, duration: 1.1, clipPath: "inset(47% 0)", scrollTrigger: trigger(document.querySelector(".identity-photo")!)});
       gsap.from(".identity-photo", {"--square-offset": "-12%", duration: 1, scrollTrigger: {trigger: ".identity-photo", start: "top 92%"}});
       for (const selector of ["[data-about-line]", ".about-note span", ".skill-row"]) {
         items(selector).forEach((element, index) => {
-          gsap.from(element, {...entrance, y: 16, opacity: .1, delay: index * .075, scrollTrigger: trigger(element)});
+          gsap.from(element, {...entrance, y: 16, opacity: .4, delay: Math.min(index, 4) * .04, scrollTrigger: trigger(element)});
         });
       }
       gsap.from(".skill-divider", {scaleX: 0, ...entrance, scrollTrigger: {trigger: ".skills-list", start: "top 92%"}});

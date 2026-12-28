@@ -102,3 +102,14 @@
 .staticLinks { display: flex; flex-wrap: wrap; gap: 1rem; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .cover:hover img, .preview:hover img, .preview:hover strong, .cover:hover::before, .primary svg { transform: none; } }
 
+/* Evidence under the diagram: screenshots, or verified figures when there is no interface. */
+.feature { align-items: start; }
+.proof { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 0; }
+.proof img { display: block; width: 100%; height: auto; aspect-ratio: 2.3; object-fit: cover; object-position: top; border: 1px solid var(--rule); transition: border-color .2s; }
+.proof:hover img { border-color: var(--accent); }
+.proof div { display: flex; flex-direction: column-reverse; justify-content: space-between; aspect-ratio: 2.3; padding: clamp(.75rem, 1.2vw, 1.4rem); border: 1px solid var(--rule); background: var(--sheet); }
+.proof dt { font-size: clamp(13px, 1vw, 17px); line-height: 1.25; }
+.proof dd { margin: 0; font-size: clamp(2.2rem, 4.6vw, 5rem); line-height: .9; letter-spacing: -.055em; }
+@media (max-width: 1100px) { .actions { gap: 14px 20px; } }
+.plate, .story, .proof > * { min-width: 0; }
+@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); } }

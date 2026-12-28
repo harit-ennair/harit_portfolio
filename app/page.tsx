@@ -100,23 +100,23 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="resume section wrap">
+        <section id="experience" className="resume section wrap" aria-labelledby="resume-heading">
           <AnimatedSection direction="left" className="section-rail">
             <span>Experience</span>
             <span>04 / Practice</span>
           </AnimatedSection>
           <div className="section-content">
             <AnimatedSection className="section-topline">
-              <h2>
+              <h2 id="resume-heading">
                 WORK &amp;
                 <br />
                 LEARNING.
               </h2>
-              <span className="line-stroke" />
+              <p className="resume-context">Experience, education, and moments from YouCode and Cultur.Ed.</p>
             </AnimatedSection>
             <div className="resume-layout">
-              <div className="resume-column">
-                <h3>Experience</h3>
+              <section className="resume-column" aria-labelledby="experience-heading">
+                <h3 id="experience-heading">Experience</h3>
                 <AnimatedTimeline>
                   {experience.map((job) => (
                     <article className="resume-item" key={job.company}>
@@ -132,9 +132,9 @@ export default function Home() {
                     </article>
                   ))}
                 </AnimatedTimeline>
-              </div>
-              <div className="education-column">
-                <h3>Education</h3>
+              </section>
+              <section className="education-column" aria-labelledby="education-heading">
+                <h3 id="education-heading">Education</h3>
                 <AnimatedTimeline>
                   {education.map((item, index) => (
                     <article className="education-item" key={item.title}>
@@ -151,7 +151,7 @@ export default function Home() {
                     </article>
                   ))}
                 </AnimatedTimeline>
-              </div>
+              </section>
             </div>
           </div>
         </section>

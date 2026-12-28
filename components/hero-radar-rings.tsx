@@ -165,8 +165,10 @@ export function HeroRadarRings() {
           {/* Satellite node dots with subtle pulsing glow */}
           {dots.map((dot, i) => {
             const rad = (dot.angle * Math.PI) / 180;
-            const x = cx + dot.r * Math.cos(rad);
-            const y = cy + dot.r * Math.sin(rad);
+            // Round before rendering so server and browser math implementations
+            // produce identical SVG attributes during hydration.
+            const x = Math.round((cx + dot.r * Math.cos(rad)) * 1000) / 1000;
+            const y = Math.round((cy + dot.r * Math.sin(rad)) * 1000) / 1000;
 
             return (
               <g key={i}>

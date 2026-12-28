@@ -70,3 +70,17 @@
   .facts { gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .nextProject:hover svg { transform: none; } }
+
+.kicker { margin-bottom: .6rem; color: var(--accent-ink); font-size: .9375rem; font-weight: 650; }
+.secondary { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .7rem 1.25rem; border: 1px solid var(--ink); font-size: .9375rem; font-weight: 650; transition: background .2s, color .2s; }
+.secondary:hover { background: var(--ink); color: var(--paper); }
+.points { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; }
+.points li { position: relative; max-width: 58ch; padding-left: 1.6rem; }
+.points li::before { content: ""; position: absolute; left: 0; top: .52em; width: .5rem; aspect-ratio: 1; background: var(--orange); }
+.media { margin-top: clamp(3.5rem, 6vw, 6rem); scroll-margin-top: 120px; }
+.media h2 { margin-bottom: 1.5rem; font-size: clamp(1.6rem, 2.4vw, 2.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.04em; }
+.media figure { margin: 0; }
+.media video, .media img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #171717; }
+.media figcaption, .note { margin-top: .75rem; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2.5rem); margin-top: clamp(1.5rem, 2.5vw, 2.5rem); }
+@media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }

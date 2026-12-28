@@ -1,11 +1,19 @@
+type Media = { src: string; width: number; height: number; alt: string; caption: string };
+
 export type CaseStudy = {
   problem: string;
+  /** What I did myself. Checked against the commit history of each repository. */
+  role: string[];
+  /** What exists today. No usage or impact figures: none were measured. */
+  result: string[];
+  demo?: { src: string; poster: string; width: number; height: number; label: string; caption: string };
+  shots?: Media[];
   facts: { value: string; label: string }[];
   flow: { title: string; text: string }[];
   decisions: { title: string; text: string }[];
   next: string[];
   links: { label: string; url: string }[];
-  figure?: { src: string; width: number; height: number; alt: string; caption: string };
+  figure?: Media;
 };
 
 /** Every figure and rule below comes from the project's source code. */
@@ -13,6 +21,16 @@ export const caseStudies: Record<string, CaseStudy> = {
   supplychainx: {
     problem:
       "Purchasing, production, and delivery all depend on the same stock. SupplyChainX brings them into one REST API, so an order is only accepted when the materials or products behind it are really there.",
+    role: [
+      "Modeled the domain and its rules: suppliers, materials, bills of materials, production, customers, and deliveries.",
+      "Wrote the whole API in Java 17 and Spring Boot 3, with DTOs, mappers, validation, and centralized error handling.",
+      "Set up JWT authentication, the Docker image, and the GitHub Actions pipeline.",
+    ],
+    result: [
+      "One API covers procurement, production, and distribution, with 59 REST endpoints.",
+      "An order that the stock cannot cover is refused, and stock levels follow the status of each order.",
+      "Every change goes through the same automated path, from tests to a Docker image.",
+    ],
     facts: [
       { value: "3", label: "Business modules" },
       { value: "59", label: "REST endpoints" },
@@ -40,9 +58,27 @@ export const caseStudies: Record<string, CaseStudy> = {
   "aptiv-quiz": {
     problem:
       "During my internship at Aptiv in Tangier, I built an internal platform to help automate technical assessments, from preparing the questions to producing the result.",
+    role: [
+      "Designed the database: processes, categories, questions, answers, tests, and trainers.",
+      "Built the test-taking flow and its scoring, from registration to the result page.",
+      "Built the admin dashboard with Laravel, Blade, and AJAX, including the three levels of access.",
+    ],
+    result: [
+      "Creating a test, taking it, and reading the result now happen in one application instead of a manual process.",
+      "Employees get their score as soon as they submit, and admins find it in the dashboard.",
+    ],
+    demo: {
+      src: "/demos/aptiv-demo-remotion.mp4", poster: "/demos/aptiv-demo-remotion.webp", width: 1280, height: 800,
+      label: "Demo of the Aptiv quiz application",
+      caption: "19 seconds, no sound: answering a three-question test and reviewing the score. The interface is in French.",
+    },
+    shots: [
+      { src: "/projects/aptiv-question.webp", width: 1440, height: 900, alt: "A test in progress: the first of three questions, with one answer selected and a progress bar.", caption: "Taking a test, one question at a time." },
+      { src: "/projects/aptiv-dashboard.webp", width: 1440, height: 900, alt: "Admin dashboard with totals for users, processes, categories, tests, and trainers, and two charts.", caption: "Admin dashboard, filtered by period." },
+    ],
     facts: [
       { value: "3", label: "User roles" },
-      { value: "8", label: "Admin dashboard sections" },
+      { value: "9", label: "Admin dashboard sections" },
       { value: "3 months", label: "Internship, May to July 2025" },
     ],
     flow: [
@@ -66,6 +102,24 @@ export const caseStudies: Record<string, CaseStudy> = {
   "inspire-environment": {
     problem:
       "A program with students, staff, and activities needs to know who is on site and who took part in what. Inspire Environment manages both, with a Spring Boot API and an Angular application.",
+    role: [
+      "Designed the data model and the API: users, roles, departments, activities, presences, and attendances.",
+      "Built the Spring Boot backend with JWT security and role-based access.",
+      "Built the Angular application, with separate areas for admins, staff, and students.",
+    ],
+    result: [
+      "Admins, staff, and students work in one application, each with their own pages.",
+      "Staff can see who is on site, review the attendance of an activity, and correct a status in one click.",
+    ],
+    demo: {
+      src: "/demos/inspire-demo-remotion.mp4", poster: "/demos/inspire-demo-remotion.webp", width: 1280, height: 800,
+      label: "Demo of the Inspire Environment application",
+      caption: "18 seconds, no sound: finding a student, then correcting attendance in place.",
+    },
+    shots: [
+      { src: "/projects/inspire-presence.webp", width: 1440, height: 900, alt: "Presence list: each student with a status, check-in time, and check-out time.", caption: "Presence: who is on site today." },
+      { src: "/projects/inspire-attendance.webp", width: 1440, height: 900, alt: "Attendance of one activity: each student with a check-in time, a status, and buttons to change it.", caption: "Attendance for one activity." },
+    ],
     facts: [
       { value: "50", label: "REST endpoints" },
       { value: "3", label: "User roles" },

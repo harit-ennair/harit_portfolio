@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CodeXml } from "lucide-react";
+import { ArrowLeft, ArrowRight, CodeXml, Play } from "lucide-react";
 import { CaseMotion } from "@/components/case-motion";
 import { JsonLd } from "@/components/json-ld";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -72,10 +72,12 @@ export default async function CaseStudyPage({ params }: Props) {
             <h1 className="type-mask"><span>{project.name}</span></h1>
           </div>
           <div>
+            <h2 className={styles.kicker}>The problem</h2>
             <p className={styles.lead}>{study.problem}</p>
             <div className={styles.actions}>
+              {study.demo && <a className={styles.primary} href="#demo"><Play size={18} aria-hidden="true" /> Watch the demo</a>}
               {study.links.map((link) => (
-                <a key={link.url} className={styles.primary} href={link.url} target="_blank" rel="noreferrer">
+                <a key={link.url} className={study.demo ? styles.secondary : styles.primary} href={link.url} target="_blank" rel="noreferrer">
                   <CodeXml size={18} aria-hidden="true" /> {link.label}
                 </a>
               ))}
@@ -90,6 +92,32 @@ export default async function CaseStudyPage({ params }: Props) {
             <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
           ))}
         </dl>
+
+        <section className={styles.block} data-case-block aria-labelledby="role">
+          <h2 id="role">What I did</h2>
+          <ul className={styles.points}>{study.role.map((item) => <li key={item} data-case-item>{item}</li>)}</ul>
+        </section>
+
+        {study.demo && (
+          <section id="demo" className={styles.media} aria-labelledby="demo-heading">
+            <h2 id="demo-heading">See it running</h2>
+            <figure>
+              <video controls muted playsInline preload="none" width={study.demo.width} height={study.demo.height} poster={getAssetPath(study.demo.poster)} aria-label={study.demo.label}>
+                <source src={getAssetPath(study.demo.src)} type="video/mp4" />
+              </video>
+              <figcaption>{study.demo.caption}</figcaption>
+            </figure>
+            <div className={styles.shots}>
+              {study.shots?.map((shot) => (
+                <figure key={shot.src}>
+                  <Image src={getAssetPath(shot.src)} width={shot.width} height={shot.height} alt={shot.alt} />
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className={styles.note}>Recorded on my machine with demo data. The names, scores, and records are fictional.</p>
+          </section>
+        )}
 
         <section className={styles.block} data-case-block aria-labelledby="flow">
           <h2 id="flow">How it works</h2>
@@ -111,6 +139,11 @@ export default async function CaseStudyPage({ params }: Props) {
             <figcaption>{study.figure.caption}</figcaption>
           </figure>
         )}
+
+        <section className={styles.block} data-case-block aria-labelledby="result">
+          <h2 id="result">Result</h2>
+          <ul className={styles.points}>{study.result.map((item) => <li key={item} data-case-item>{item}</li>)}</ul>
+        </section>
 
         <section className={styles.block} data-case-block aria-labelledby="stack">
           <h2 id="stack">Stack</h2>

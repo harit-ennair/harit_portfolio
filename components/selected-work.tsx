@@ -5,7 +5,8 @@ import { flushSync } from "react-dom";
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml, Coffee, Database, Leaf } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml, Coffee, Database, Leaf, Play } from "lucide-react";
+import { caseStudies } from "@/data/case-studies";
 import { projects, profile } from "@/data/portfolio";
 import { getAssetPath } from "@/lib/assets";
 import styles from "./selected-work.module.css";
@@ -22,6 +23,7 @@ export function SelectedWork() {
   const [expanded, setExpanded] = useState(false);
   const section = useRef<HTMLElement>(null);
   const project = projects[active];
+  const study = caseStudies[project.slug];
   const href = `/work/${project.slug}/`;
   const count = projects.length;
   const position = (index: number) => `${number(index + 1)} / ${number(count)}`;
@@ -38,7 +40,7 @@ export function SelectedWork() {
     gsap.fromTo(find("[data-feature-plate] [data-project-art]"), { clipPath: forward ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" }, { ...settle, clipPath: "inset(0% 0% 0% 0%)", clearProps: "clipPath" });
     gsap.fromTo(find("[data-project-name]"), { yPercent: forward ? 105 : -105 }, { ...settle, yPercent: 0 });
     gsap.fromTo(find("[data-project-story] > :not(h3)"), { opacity: 0, y: 8 }, { ...settle, duration: .35, opacity: 1, y: 0, stagger: .03 });
-    gsap.fromTo(find("[data-preview-copy], [data-project-preview] [data-project-art]"), { opacity: 0 }, { ...settle, duration: .35, opacity: 1 });
+    gsap.fromTo(find("[data-project-proof], [data-preview-copy], [data-project-preview] [data-project-art]"), { opacity: 0 }, { ...settle, duration: .35, opacity: 1 });
   };
 
   return (
@@ -55,7 +57,18 @@ export function SelectedWork() {
 
         <div className={styles.rule} data-work-rule />
         <div className={styles.feature} data-work-feature>
+          <div className={styles.plate}>
           <Link className={styles.cover} data-feature-plate aria-label={`Read the ${project.name} case study`} href={href}><ProjectImage key={project.slug} image={project.image} /><span className={styles.hoverLabel}>Read case study</span></Link>
+          {study.shots ? (
+            <Link className={styles.proof} data-project-proof href={`${href}#demo`} aria-label={`See ${project.name} running: demo and screenshots`}>
+              {study.shots.map((shot) => <Image key={shot.src} src={getAssetPath(shot.src)} width={shot.width} height={shot.height} alt="" />)}
+            </Link>
+          ) : (
+            <dl className={styles.proof} data-project-proof>
+              {study.facts.slice(0, 2).map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+            </dl>
+          )}
+          </div>
           <article className={styles.story} data-project-story>
             <small className={styles.folio}>{position(active)}</small>
             <h3 aria-live="polite" className="type-mask"><b data-project-name>{project.name === "SupplyChainX" ? <>SupplyChain<span>X</span></> : project.name}</b></h3>
@@ -66,10 +79,11 @@ export function SelectedWork() {
                 const Icon = tagIcons[tag as keyof typeof tagIcons];
                 return <span key={tag}>{Icon && <Icon size={17} aria-hidden="true" />}{tag}</span>;
               })}
-              {project.tags.length > 3 && <button type="button" aria-expanded={expanded} aria-label={expanded ? "Show fewer technologies" : "Show all technologies"} onClick={() => setExpanded(!expanded)}>{expanded ? "−" : `+${project.tags.length - 3}`}</button>}
+              {project.tags.length > 3 && <button type="button" aria-expanded={expanded} aria-label={expanded ? "− Show fewer technologies" : `+${project.tags.length - 3} more technologies`} onClick={() => setExpanded(!expanded)}>{expanded ? "−" : `+${project.tags.length - 3}`}</button>}
             </div>
             <div className={styles.actions}>
               <Link className={styles.primary} href={href}>Read case study <ArrowUpRight size={18} /></Link>
+              {study.demo && <Link href={`${href}#demo`}><Play size={18} aria-hidden="true" /> Demo</Link>}
               <a href={project.url} target="_blank" rel="noreferrer"><CodeXml size={18} /> View code</a>
             </div>
           </article>
@@ -81,7 +95,7 @@ export function SelectedWork() {
 
         <div className={styles.previews}>
           {projects.map((item, i) => ({ item, i })).filter(({ i }) => i !== active).map(({ item, i }, slot) => (
-            <button key={slot} data-project-preview onClick={() => select(i)} aria-label={`Feature ${item.name}`} className={styles.preview}>
+            <button key={slot} data-project-preview onClick={() => select(i)} className={styles.preview}>
               <span data-preview-copy className={styles.caption}>
                 <small>{position(i)}</small><strong>{item.name}</strong>
                 <span>{item.description}</span><ArrowUpRight size={22} aria-hidden="true" />

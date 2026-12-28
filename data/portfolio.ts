@@ -5,8 +5,8 @@ export const profile = {
   email: "harit.enn@gmail.com",
   github: "https://github.com/harit-ennair",
   linkedin: "https://www.linkedin.com/in/harit-ennair/",
-  /** Put the PDF in public/ and write its path here, e.g. "/harit-ennair-cv.pdf". The CV buttons appear once this is set. */
-  cv: "",
+  /** PDF in public/. Leave empty to hide the CV links. */
+  cv: "/harit-ennair-cv.pdf",
 };
 
 export const navigation = [

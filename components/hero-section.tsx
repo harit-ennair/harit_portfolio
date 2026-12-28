@@ -1,331 +1,94 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useMotionValue,
-  useTransform,
-  useSpring,
-} from "motion/react";
-import {
-  useCallback,
-  useRef,
-  type MouseEvent as ReactMouseEvent,
-  type ReactNode,
-} from "react";
-import {
-  duration,
-  ease,
-  isTouchDevice,
-} from "@/lib/animations";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { useCallback, useRef, type MouseEvent as ReactMouseEvent } from "react";
+import { ArrowDown, Download, Mail } from "lucide-react";
 import { HeroRadarRings } from "@/components/hero-radar-rings";
+import { StackFlowPlayer } from "@/components/stack-flow-player";
 import { profile } from "@/data/portfolio";
+import { isTouchDevice } from "@/lib/animations";
 import { getAssetPath } from "@/lib/assets";
 
-/* ── Headline lines for staggered reveal ──────────────────────── */
-const headlineLines: { text: string; shifted: boolean }[] = [
-  { text: "THOUGHTFUL", shifted: false },
-  { text: "CODE.", shifted: false },
-  { text: "MEANINGFUL", shifted: true },
-  { text: "EXPERIENCES.", shifted: true },
-];
-
-/* ── Layers shown in the hero square ──────────────────────────── */
 const stackLayers = [
   { role: "Interface", name: "Angular" },
   { role: "API", name: "Spring Boot" },
   { role: "Database", name: "MySQL" },
 ];
 
-/* ── Label entries for staggered reveal ───────────────────────── */
-const labelItems: { content: ReactNode; bold?: boolean }[] = [
-  { content: "Harit Ennair", bold: true },
-  {
-    content: (
-      <>
-        Full-Stack{" "}
-        <br />
-        Web Developer
-      </>
-    ),
-  },
-  { content: "Casablanca, Morocco" },
-];
+const mouseSpring = { stiffness: 60, damping: 20, mass: 0.8 };
 
-/* ── Cinematic headline variant (deeper blur + more travel) ───── */
-const cinematicLine = {
-  hidden: { opacity: 0, y: 48, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: duration.slow, ease: ease.out },
-  },
-};
-
-const cinematicStagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.25,
-    },
-  },
-};
-
-/* ── Label stagger variant ────────────────────────────────────── */
-const labelStagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: duration.staggerDelay,
-      delayChildren: 0.05,
-    },
-  },
-};
-
-const labelItem = {
-  hidden: { opacity: 0, y: 14, filter: "blur(3px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: duration.textReveal, ease: ease.out },
-  },
-};
-
-/* ── Bottom section variant (appears after headline) ──────────── */
-const bottomReveal = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: duration.sectionReveal,
-      ease: ease.out,
-      delay: 0.25 + headlineLines.length * 0.12 + 0.15,
-    },
-  },
-};
-
-/* ── Scroll indicator variant ─────────────────────────────────── */
-const scrollBounce = {
-  y: [0, 6, 0],
-  transition: {
-    duration: 1.6,
-    repeat: Infinity,
-    ease: "easeInOut" as const,
-  },
-};
-
-
-/* ═══════════════════════════════════════════════════════════════
-   Enhanced Accent (replaces the imported Accent)
-   ═══════════════════════════════════════════════════════════════ */
-function AccentEnhanced({
-  mouseX,
-  mouseY,
-  disabled,
-}: {
-  mouseX: ReturnType<typeof useSpring>;
-  mouseY: ReturnType<typeof useSpring>;
-  disabled: boolean;
-}) {
-  const reduceMotion = useReducedMotion();
-
-  /* Subtle parallax offset from mouse — capped to ±10px */
-  const offsetX = useTransform(mouseX, (v) => (disabled ? 0 : v * 0.02));
-  const offsetY = useTransform(mouseY, (v) => (disabled ? 0 : v * 0.02));
-
-  return (
-    <div style={{ position: "relative" }}>
-      <HeroRadarRings />
-      <motion.div
-        className="hero-accent"
-        aria-hidden="true"
-        style={{ x: offsetX, y: offsetY }}
-        initial={false}
-        animate={
-          reduceMotion
-            ? undefined
-            : { opacity: [0.8, 1], scale: [0.97, 1], rotate: [-2, 0] }
-        }
-        transition={{ duration: 0.75, delay: 0.15, ease: ease.out }}
-      >
-        {/* A request travels from the interface to the database and back. */}
-        <span className="stack-rail"><span className="stack-pulse" /></span>
-        {stackLayers.map((layer) => (
-          <span className="stack-layer" key={layer.name}>
-            <small>{layer.role}</small>
-            <strong>{layer.name}</strong>
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   HeroSection
-   ═══════════════════════════════════════════════════════════════ */
+/** The text is plain HTML with CSS motion, so it is readable before any script runs. */
 export function HeroSection() {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const disableMouseEffects = !!reduceMotion;
-
-  /* ── Mouse tracking for gradient + accent parallax ────────── */
   const rawMouseX = useMotionValue(0);
   const rawMouseY = useMotionValue(0);
-  const smoothMouseX = useSpring(rawMouseX, {
-    stiffness: 60,
-    damping: 20,
-    mass: 0.8,
-  });
-  const smoothMouseY = useSpring(rawMouseY, {
-    stiffness: 60,
-    damping: 20,
-    mass: 0.8,
-  });
-
-  /* Gradient position (maps mouse → gradient center shift) */
-  const gradientX = useTransform(smoothMouseX, (v) =>
-    disableMouseEffects ? 50 : 50 + v * 0.015,
-  );
-  const gradientY = useTransform(smoothMouseY, (v) =>
-    disableMouseEffects ? 50 : 50 + v * 0.015,
-  );
-  const gradientBg = useTransform(
-    [gradientX, gradientY],
-    ([gx, gy]: number[]) =>
-      `radial-gradient(ellipse at ${gx}% ${gy}%, rgba(255,75,22,0.045) 0%, transparent 60%)`,
+  const mouseX = useSpring(rawMouseX, mouseSpring);
+  const mouseY = useSpring(rawMouseY, mouseSpring);
+  const offsetX = useTransform(mouseX, (value) => value * 0.02);
+  const offsetY = useTransform(mouseY, (value) => value * 0.02);
+  const glow = useTransform(
+    [mouseX, mouseY],
+    ([x, y]: number[]) =>
+      `radial-gradient(ellipse at ${50 + x * 0.015}% ${50 + y * 0.015}%, rgba(255,75,22,0.045) 0%, transparent 60%)`,
   );
 
   const handleMouseMove = useCallback(
-    (e: ReactMouseEvent<HTMLElement>) => {
-      if (disableMouseEffects || isTouchDevice()) return;
+    (event: ReactMouseEvent<HTMLElement>) => {
       const rect = sectionRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      rawMouseX.set(e.clientX - rect.left - rect.width / 2);
-      rawMouseY.set(e.clientY - rect.top - rect.height / 2);
+      if (!rect || reduceMotion || isTouchDevice()) return;
+      rawMouseX.set(event.clientX - rect.left - rect.width / 2);
+      rawMouseY.set(event.clientY - rect.top - rect.height / 2);
     },
-    [disableMouseEffects, rawMouseX, rawMouseY],
+    [reduceMotion, rawMouseX, rawMouseY],
   );
 
   return (
-    <section
-      id="top"
-      className="hero wrap"
-      ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      style={{ overflow: "clip" }}
-    >
-      {/* Subtle animated grid background */}
+    <section id="top" className="hero wrap" ref={sectionRef} onMouseMove={handleMouseMove}>
       <div className="hero-grid" aria-hidden="true" />
+      <motion.div className="hero-glow" aria-hidden="true" style={{ background: glow }} />
 
-      {/* Animated gradient overlay following mouse */}
-        <motion.div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            background: gradientBg,
-            display: disableMouseEffects ? "none" : undefined,
-            zIndex: 0,
-          }}
-        />
-
-      {/* ── Hero label (staggered) ─────────────────────────── */}
-      <motion.h1
-        className="hero-label"
-        variants={reduceMotion ? undefined : labelStagger}
-        initial={reduceMotion ? undefined : "hidden"}
-        animate="visible"
-      >
-        {labelItems.map((item, i) => (
-          <motion.span
-            key={i}
-            variants={reduceMotion ? undefined : labelItem}
-            style={item.bold ? { fontWeight: 750 } : undefined}
-          >
-            {item.bold ? <strong>{item.content}</strong> : item.content}{" "}
-          </motion.span>
-        ))}
-      </motion.h1>
-
-      {/* ── Hero main (headline + bottom) ──────────────────── */}
       <div className="hero-main">
-        {/* Cinematic staggered headline */}
-        <motion.p
-          className="hero-headline"
-          variants={reduceMotion ? undefined : cinematicStagger}
-          initial={reduceMotion ? undefined : "hidden"}
-          animate="visible"
-        >
-          {headlineLines.map((line) => (
-            <motion.span
-              key={line.text}
-              className={line.shifted ? "headline-shift" : undefined}
-              variants={reduceMotion ? undefined : cinematicLine}
-              style={{ display: "block" }}
-            >
-              {line.text}{" "}
-            </motion.span>
-          ))}
-        </motion.p>
+        <h1>
+          <span className="hero-name">
+            <span>HARIT </span>
+            <span>ENNAIR<em>.</em> </span>
+          </span>
+          <span className="hero-role">{profile.role}</span>
+        </h1>
+        <p className="hero-lead">
+          I build web applications from the database to the interface: REST APIs with Java and Spring Boot,
+          platforms with Laravel, and front ends with Angular.
+        </p>
+        <div className="hero-actions">
+          <a className="hero-cta" href="#projects">View projects <ArrowDown size={20} aria-hidden="true" /></a>
+          <a className="hero-cta hero-cta-quiet" href="#contact">Get in touch <Mail size={18} aria-hidden="true" /></a>
+          {profile.cv && (
+            <a className="hero-cv" href={getAssetPath(profile.cv)} download>
+              Download CV <Download size={16} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
 
-        {/* Bottom section — paragraph + CTAs */}
-        <motion.div
-          className="hero-bottom"
-          variants={reduceMotion ? undefined : bottomReveal}
-          initial={reduceMotion ? undefined : "hidden"}
-          animate="visible"
-        >
-          <p>
-            I&apos;m Harit, a full-stack developer. I build web applications
-            with Java, Spring Boot, Angular, and Laravel.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects">View projects</a>
-            {profile.cv && <a href={getAssetPath(profile.cv)} download>Download CV</a>}
-            <a href="#contact">Get in touch</a>
-          </div>
+      <div className="hero-side">
+        <HeroRadarRings />
+        <motion.div className="hero-accent" aria-hidden="true" style={{ x: offsetX, y: offsetY }}>
+          {/* A request travels from the interface to the database and back. */}
+          <span className="stack-rail"><span className="stack-pulse"><StackFlowPlayer /></span></span>
+          {stackLayers.map((layer) => (
+            <span className="stack-layer" key={layer.name}>
+              <small>{layer.role}</small>
+              <strong>{layer.name}</strong>
+            </span>
+          ))}
         </motion.div>
       </div>
 
-      {/* ── Enhanced accent with parallax ──────────────────── */}
-      <AccentEnhanced
-        mouseX={smoothMouseX}
-        mouseY={smoothMouseY}
-        disabled={disableMouseEffects}
-      />
-
-      {/* ── Scroll indicator ──────────────────────────────── */}
-        <motion.div
-          className="scroll-indicator"
-          style={{ display: reduceMotion ? "none" : undefined }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.2, duration: 0.6 }}
-          aria-hidden="true"
-        >
-          <motion.svg
-            width="20"
-            height="28"
-            viewBox="0 0 20 28"
-            fill="none"
-            animate={reduceMotion ? undefined : scrollBounce}
-          >
-            <path
-              d="M10 4 L10 20 M4 15 L10 22 L16 15"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </motion.svg>
-        </motion.div>
+      <div className="hero-foot">
+        <p className="hero-slogan">Thoughtful code. Meaningful experiences.</p>
+        <p>{profile.location}</p>
+      </div>
     </section>
   );
 }
