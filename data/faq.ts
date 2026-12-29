@@ -1,7 +1,9 @@
 import { profile, projects } from "@/data/portfolio";
 
 /** Each answer stands on its own and names its subject, so search and answer engines can quote it. */
-export const faq: { question: string; answer: string; links?: { label: string; href: string }[] }[] = [
+export type FaqItem = { question: string; answer: string; links?: { label: string; href: string }[] };
+
+export const faq: FaqItem[] = [
   {
     question: "Who is Harit Ennair?",
     answer: "Harit Ennair is a full-stack web developer in Morocco, currently working at TCOMEVENT. Harit trained at YouCode, Mohammed VI Polytechnic University (UM6P), in the Java and Angular stack.",

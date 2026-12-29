@@ -4,9 +4,11 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useContent } from "@/components/content-provider";
 import type { EducationPhoto } from "@/data/education-photos";
 import { getAssetPath } from "@/lib/assets";
 import { duration, ease } from "@/lib/animations";
+import { fill, languages } from "@/lib/i18n";
 
 export function EducationGallery({
   title,
@@ -15,6 +17,9 @@ export function EducationGallery({
   title: string;
   photos?: EducationPhoto[];
 }) {
+  const { locale, ui: { gallery } } = useContent();
+  // "Next" is on the left in Arabic, so the slides and arrow keys turn around.
+  const forward = languages[locale].dir === "rtl" ? -1 : 1;
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [selected, setSelected] = useState(0);
@@ -42,7 +47,7 @@ export function EducationGallery({
 
   const slideVariants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 60 : -60,
+      x: (dir > 0 ? 60 : -60) * forward,
       opacity: 0,
     }),
     center: {
@@ -50,7 +55,7 @@ export function EducationGallery({
       opacity: 1,
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -60 : 60,
+      x: (dir > 0 ? -60 : 60) * forward,
       opacity: 0,
     }),
   };
@@ -59,16 +64,16 @@ export function EducationGallery({
     <div
       className="education-gallery"
       role="group"
-      aria-label={`${title} photo gallery`}
+      aria-label={fill(gallery.group, { title })}
     >
-      <noscript><details><summary>Browse {photos.length} photos</summary>{photos.map(photo => <p key={photo.src}><a href={photo.src}>{photo.alt}</a></p>)}</details></noscript>
+      <noscript><details><summary>{fill(gallery.browse, { count: photos.length })}</summary>{photos.map(photo => <p key={photo.src}><a href={photo.src}>{photo.alt}</a></p>)}</details></noscript>
       <div className="education-gallery-grid">
         {photos.slice(0, 3).map((photo, index) => (
           <motion.button
             className="education-thumb"
             type="button"
             key={photo.src}
-            aria-label={`View photo ${index + 1}: ${photo.alt}`}
+            aria-label={fill(gallery.view, { number: index + 1, alt: photo.alt })}
             onClick={(event) => openPhoto(index, event.currentTarget)}
             whileHover={reduceMotion ? undefined : { scale: 1.03 }}
             transition={{ duration: duration.buttonHover }}
@@ -87,17 +92,17 @@ export function EducationGallery({
         className="education-gallery-link"
         type="button"
         onClick={(event) => openPhoto(0, event.currentTarget)}
-        whileHover={reduceMotion ? undefined : { x: 4 }}
+        whileHover={reduceMotion ? undefined : { x: 4 * forward }}
         transition={{ duration: duration.buttonHover }}
       >
-        View all {photos.length} photos{" "}
+        {fill(gallery.all, { count: photos.length })}{" "}
         <ArrowRight size={15} aria-hidden="true" />
       </motion.button>
 
       <dialog
         ref={dialog}
         className="education-lightbox"
-        aria-label={`${title} photos`}
+        aria-label={fill(gallery.photos, { title })}
         onClose={() => {
           setIsOpen(false);
           opener.current?.focus();
@@ -108,7 +113,7 @@ export function EducationGallery({
             event.key === "ArrowRight"
           ) {
             event.preventDefault();
-            changePhoto(event.key === "ArrowLeft" ? -1 : 1);
+            changePhoto(event.key === "ArrowLeft" ? -forward : forward);
           }
         }}
       >
@@ -128,7 +133,7 @@ export function EducationGallery({
                 type="button"
                 className="education-lightbox-close"
                 onClick={() => dialog.current?.close()}
-                aria-label="Close photo viewer"
+                aria-label={gallery.close}
                 autoFocus
               >
                 <X size={22} aria-hidden="true" />
@@ -180,7 +185,7 @@ export function EducationGallery({
                 <motion.button
                   type="button"
                   onClick={() => changePhoto(-1)}
-                  aria-label="Previous photo"
+                  aria-label={gallery.previous}
                   whileHover={reduceMotion ? undefined : { scale: 1.08 }}
                   whileTap={reduceMotion ? undefined : { scale: 0.92 }}
                 >
@@ -189,7 +194,7 @@ export function EducationGallery({
                 <motion.button
                   type="button"
                   onClick={() => changePhoto(1)}
-                  aria-label="Next photo"
+                  aria-label={gallery.next}
                   whileHover={reduceMotion ? undefined : { scale: 1.08 }}
                   whileTap={reduceMotion ? undefined : { scale: 0.92 }}
                 >

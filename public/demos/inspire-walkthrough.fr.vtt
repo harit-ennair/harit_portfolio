@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.806
+Inspire Environment a une seule connexion pour trois rôles.
+
+00:00:05.467 --> 00:00:12.178
+Le tableau de bord administrateur affiche les totaux en direct, les activités récentes et des raccourcis vers chaque section.
+
+00:00:12.833 --> 00:00:16.014
+Les administrateurs gèrent les rôles et les départements.
+
+00:00:16.014 --> 00:00:19.476
+Créer un département demande un nom et une courte description.
+
+00:00:23.433 --> 00:00:27.056
+Les comptes du personnel sont listés avec leur poste et leur département.
+
+00:00:27.700 --> 00:00:33.363
+Pour ajouter un étudiant, l’administrateur saisit un code, un nom, un e-mail et un département.
+
+00:00:33.363 --> 00:00:36.166
+Le nouvel étudiant est trouvable tout de suite.
+
+00:00:39.067 --> 00:00:42.690
+On peut chercher les activités et les filtrer par département.
+
+00:00:43.667 --> 00:00:48.974
+Une nouvelle activité demande un titre, un type, un horaire et un responsable.
+
+00:00:51.467 --> 00:00:54.674
+Les étudiants y sont ensuite affectés un par un.
+
+00:00:54.674 --> 00:00:59.084
+Le personnel, ou un département entier, s’ajoute de la même façon.
+
+00:01:02.167 --> 00:01:08.786
+Quand une participation est fausse, un clic la corrige, de retard à présent, ou d’absent à retard.
+
+00:01:09.433 --> 00:01:12.426
+Le registre des présences montre qui est sur place.
+
+00:01:12.426 --> 00:01:18.061
+On le filtre par statut, par date ou par étudiant, pour retrouver n’importe quel enregistrement.
+
+00:01:21.233 --> 00:01:27.585
+Le personnel se connecte à un espace plus simple, avec les seuls outils utiles pour ses activités et ses étudiants.
+
+00:01:29.433 --> 00:01:32.253
+Les étudiants ont aussi leur espace.
+
+00:01:32.253 --> 00:01:35.310
+Ils pointent en arrivant et en partant.
+
+00:01:38.933 --> 00:01:42.951
+Un calendrier hebdomadaire montre leurs activités et leur participation.
+
+00:01:43.600 --> 00:01:47.560
+Ils peuvent suivre leur historique de présence et leur taux d’assiduité.
+
+00:01:49.767 --> 00:01:51.939
+Et ils gardent leur profil à jour.

@@ -33,7 +33,7 @@ function replayLogo(root: Element) {
 /** HE mark next to the name. Place inside the home link; hovering redraws the mark. */
 export function BrandLockup({ children }: { children?: ReactNode }) {
   return (
-    <div className="brand-lockup" onPointerEnter={(event) => replayLogo(event.currentTarget)}>
+    <div className="brand-lockup" lang="en" dir="ltr" onPointerEnter={(event) => replayLogo(event.currentTarget)}>
       <LogoMark />
       <div>{children ?? <>HARIT<br />ENNAIR<span>.</span></>}</div>
     </div>

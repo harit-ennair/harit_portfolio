@@ -1,5 +1,6 @@
 import { faq } from "@/data/faq";
 import { experience, profile, projects, skillGroups } from "@/data/portfolio";
+import { languages, localePath, locales } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -13,6 +14,7 @@ export function GET() {
 - Email: ${profile.email}
 - LinkedIn: ${profile.linkedin}
 - GitHub: ${profile.github}
+- Languages: ${locales.map((locale) => `[${languages[locale].name}](${siteUrl}${localePath(locale, "/")})`).join(", ")}
 
 ## Projects
 

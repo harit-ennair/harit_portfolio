@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, AnimatePresence, LayoutGroup } from "motion/react";
 import { Mail } from "lucide-react";
+import { useContent } from "@/components/content-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { BrandLockup } from "@/components/logo-mark";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { navigation, profile } from "@/data/portfolio";
 
 export function Navbar() {
+  const { ui, navigation, profile } = useContent();
   const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -48,7 +50,7 @@ export function Navbar() {
     });
 
     return () => observerRef.current?.disconnect();
-  }, []);
+  }, [navigation]);
 
   /* ── Smooth scroll to top ──────────────────────────────────────── */
   const scrollToTop = useCallback(
@@ -65,14 +67,14 @@ export function Navbar() {
         <a
           className="brand"
           href="#top"
-          aria-label="Harit Ennair, home"
+          aria-label={ui.nav.home}
           onClick={scrollToTop}
         >
           <BrandLockup />
         </a>
 
         <LayoutGroup>
-          <nav className="desktop-nav" aria-label="Main navigation">
+          <nav className="desktop-nav" aria-label={ui.nav.main}>
             {navigation.map((item) => (
               <NavLink
                 key={item.href}
@@ -85,10 +87,11 @@ export function Navbar() {
           </nav>
         </LayoutGroup>
 
+        <LanguageSwitcher path="/" />
         <ThemeToggle />
 
         <a className="nav-contact" href={`mailto:${profile.email}`}>
-          Let&apos;s talk <Mail size={16} aria-hidden="true" />
+          {ui.nav.talk} <Mail size={16} aria-hidden="true" />
         </a>
 
         <MobileMenu />

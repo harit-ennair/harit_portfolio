@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { AnimatedSection } from "@/components/animated-section";
-import { faq } from "@/data/faq";
+import { getContent } from "@/data/content";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export function FaqSection() {
+export function FaqSection({ locale }: { locale: Locale }) {
+  const { ui: { faq: text }, faq } = getContent(locale);
   return (
     <section id="faq" className="resume faq-section section wrap" aria-labelledby="faq-heading">
       <AnimatedSection direction="left" className="section-rail">
-        <span>Questions</span>
-        <span>05 / FAQ</span>
+        <span>{text.rail[0]}</span>
+        <span>{text.rail[1]}</span>
       </AnimatedSection>
       <div className="section-content">
         <AnimatedSection className="section-topline">
           <h2 id="faq-heading">
-            QUICK <br />
-            ANSWERS.
+            {text.heading[0]} <br />
+            {text.heading[1]}
           </h2>
           <span className="line-stroke" />
         </AnimatedSection>
@@ -33,7 +35,7 @@ export function FaqSection() {
                     <p>{item.answer}</p>
                     {item.links && (
                       <div className="faq-links">
-                        {item.links.map(({ label, href }) => href.startsWith("/") ? <Link key={href} href={href}>{label}</Link> : <a key={href} href={href}>{label}</a>)}
+                        {item.links.map(({ label, href }) => href.startsWith("/") ? <Link key={href} href={localePath(locale, href)}>{label}</Link> : <a key={href} href={href}>{label}</a>)}
                       </div>
                     )}
                   </div>

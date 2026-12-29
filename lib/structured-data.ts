@@ -1,55 +1,58 @@
 import type { CaseStudy } from "@/data/case-studies";
-import { faq } from "@/data/faq";
-import { education, experience, mainStack, profile, projects, skillGroups } from "@/data/portfolio";
+import { getContent, type Project } from "@/data/content";
+import { mainStack } from "@/data/portfolio";
+import { localePath, locales, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 
 const home = `${siteUrl}/`;
 const personId = `${home}#person`;
 const websiteId = `${home}#website`;
-const currentJob = experience.find((job) => job.period.endsWith("Present"));
 
-type Project = (typeof projects)[number];
-
-export function homeJsonLd() {
+export function homeJsonLd(locale: Locale) {
+  const { ui, profile, experience, education, projects, skillGroups, faq } = getContent(locale);
+  const page = siteUrl + localePath(locale, "/");
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": websiteId, url: home, name: profile.name, inLanguage: "en", publisher: { "@id": personId } },
-      { "@type": "ProfilePage", "@id": `${home}#profile`, url: home, name: `${profile.name}, ${profile.role}`, inLanguage: "en", isPartOf: { "@id": websiteId }, mainEntity: { "@id": personId } },
+      { "@type": "WebSite", "@id": websiteId, url: home, name: profile.name, inLanguage: locales, publisher: { "@id": personId } },
+      { "@type": "ProfilePage", "@id": `${page}#profile`, url: page, name: `${profile.name}, ${profile.role}`, inLanguage: locale, isPartOf: { "@id": websiteId }, mainEntity: { "@id": personId } },
       {
         "@type": "Person",
         "@id": personId,
         name: profile.name,
         jobTitle: profile.role,
-        description: `${profile.role} in ${profile.location}, working with Java, Spring Boot, Angular, and Laravel.`,
+        description: ui.meta.person,
         url: home,
         image: `${siteUrl}/harit-ennair.webp`,
         email: `mailto:${profile.email}`,
         address: { "@type": "PostalAddress", addressCountry: "MA" },
         hasOccupation: { "@type": "Occupation", name: profile.role, occupationLocation: { "@type": "Country", name: profile.location }, skills: mainStack.join(", ") },
-        ...(currentJob && { worksFor: { "@type": "Organization", name: currentJob.company } }),
+        // The current job is listed first.
+        worksFor: { "@type": "Organization", name: experience[0].company },
         alumniOf: { "@type": "EducationalOrganization", name: education[0].school },
         sameAs: [profile.github, profile.linkedin],
         knowsAbout: skillGroups.flatMap((group) => group.items),
       },
       {
         "@type": "FAQPage",
-        "@id": `${home}#faq`,
-        url: home,
+        "@id": `${page}#faq`,
+        url: page,
+        inLanguage: locale,
         isPartOf: { "@id": websiteId },
         mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
       },
       {
         "@type": "ItemList",
-        name: `Projects by ${profile.name}`,
-        itemListElement: projects.map((project, index) => ({ "@type": "ListItem", position: index + 1, name: project.name, url: `${siteUrl}/work/${project.slug}/` })),
+        name: `${ui.work.heading.join(" ")}, ${profile.name}`,
+        itemListElement: projects.map((project, index) => ({ "@type": "ListItem", position: index + 1, name: project.name, url: siteUrl + localePath(locale, `/work/${project.slug}/`) })),
       },
     ],
   };
 }
 
-export function projectJsonLd(project: Project, demo?: CaseStudy["demo"], transcript?: string) {
-  const url = `${siteUrl}/work/${project.slug}/`;
+export function projectJsonLd(locale: Locale, project: Project, demo?: CaseStudy["demo"], transcript?: string) {
+  const { profile } = getContent(locale);
+  const url = siteUrl + localePath(locale, `/work/${project.slug}/`);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -73,6 +76,7 @@ export function projectJsonLd(project: Project, demo?: CaseStudy["demo"], transc
         contentUrl: `${siteUrl}${demo.src}`,
         uploadDate: "2026-12-29T17:00:00Z",
         duration: demo.duration,
+        // The narration is in English; the translated pages add subtitles.
         inLanguage: "en",
         transcript,
         author: { "@id": personId },
@@ -80,7 +84,7 @@ export function projectJsonLd(project: Project, demo?: CaseStudy["demo"], transc
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: profile.name, item: home },
+          { "@type": "ListItem", position: 1, name: profile.name, item: siteUrl + localePath(locale, "/") },
           { "@type": "ListItem", position: 2, name: project.name, item: url },
         ],
       },

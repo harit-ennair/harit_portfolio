@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.460
+Aptiv Quiz évalue les employés de production.
+
+00:00:03.460 --> 00:00:06.270
+Ils commencent par choisir un processus.
+
+00:00:06.933 --> 00:00:10.754
+Ils cherchent ensuite une catégorie et ouvrent son test.
+
+00:00:11.400 --> 00:00:14.103
+Ils s’inscrivent avec leur numéro d’identification.
+
+00:00:14.103 --> 00:00:17.973
+Si le test a déjà été passé, un avertissement affiche le score précédent.
+
+00:00:18.633 --> 00:00:25.751
+Chaque test mélange des questions à choix unique, des questions avec image et des questions à plusieurs bonnes réponses.
+
+00:00:25.751 --> 00:00:30.141
+Un chronomètre tourne, et l’employé peut revenir en arrière avant l’envoi.
+
+00:00:30.967 --> 00:00:33.940
+Le score s’affiche dès l’envoi du test.
+
+00:00:34.600 --> 00:00:37.352
+Les administrateurs se connectent à leur propre portail.
+
+00:00:38.000 --> 00:00:43.177
+Le tableau de bord réunit les utilisateurs, les résultats et la performance des formateurs.
+
+00:00:43.177 --> 00:00:47.046
+Changer de période met à jour les graphiques sans recharger la page.
+
+00:00:47.700 --> 00:00:50.383
+Un clic l’exporte vers PowerPoint.
+
+00:00:51.033 --> 00:00:58.255
+Les super administrateurs créent les comptes, choisissent le rôle de chacun et retrouvent un utilisateur avec la recherche.
+
+00:01:00.000 --> 00:01:03.507
+Les formateurs sont listés avec les tests qu’ils ont encadrés.
+
+00:01:04.167 --> 00:01:09.358
+Chaque employé a un profil complet, avec son score moyen et l’historique de ses tests.
+
+00:01:10.467 --> 00:01:13.245
+Les processus de production se gèrent ici.
+
+00:01:13.245 --> 00:01:15.694
+On en ajoute un en quelques secondes.
+
+00:01:17.333 --> 00:01:21.896
+Chaque processus a ses propres catégories, que l’on peut créer et filtrer.
+
+00:01:24.500 --> 00:01:27.346
+Les questions s’écrivent dans un formulaire simple.
+
+00:01:27.346 --> 00:01:32.482
+Il accepte un texte ou une image, jusqu’à six réponses, et une ou plusieurs bonnes réponses.
+
+00:01:32.482 --> 00:01:34.604
+La question rejoint ensuite la banque.
+
+00:01:38.767 --> 00:01:43.458
+Les filtres par processus et par catégorie facilitent la navigation dans la banque.
+
+00:01:44.100 --> 00:01:49.569
+On cherche les résultats par nom, et chaque test s’ouvre avec tous ses détails.
+
+00:01:51.033 --> 00:01:54.668
+Des filtres affinent la liste, qui s’exporte vers Excel.
+
+00:01:55.333 --> 00:02:00.802
+Enfin, chacun peut modifier son profil et son mot de passe, puis se déconnecter.

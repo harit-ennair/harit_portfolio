@@ -3,9 +3,9 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useCallback, useRef, type MouseEvent as ReactMouseEvent } from "react";
 import { ArrowDown, Download, Mail } from "lucide-react";
+import { useContent } from "@/components/content-provider";
 import { HeroRadarRings } from "@/components/hero-radar-rings";
 import { LogoMark } from "@/components/logo-mark";
-import { profile } from "@/data/portfolio";
 import { isTouchDevice } from "@/lib/animations";
 import { getAssetPath } from "@/lib/assets";
 
@@ -13,6 +13,7 @@ const mouseSpring = { stiffness: 60, damping: 20, mass: 0.8 };
 
 /** The text is plain HTML with CSS motion, so it is readable before any script runs. */
 export function HeroSection() {
+  const { ui: { hero }, profile } = useContent();
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const rawMouseX = useMotionValue(0);
@@ -44,22 +45,19 @@ export function HeroSection() {
 
       <div className="hero-main">
         <h1>
-          <span className="hero-name">
-            <span>HARIT </span>
-            <span>ENNAIR<em>.</em> </span>
+          <span className="hero-name" lang="en">
+            <span><bdi dir="ltr">HARIT </bdi></span>
+            <span><bdi dir="ltr">ENNAIR<em>.</em> </bdi></span>
           </span>
-          <span className="hero-role">{profile.role} in {profile.location}</span>
+          <span className="hero-role">{hero.role.split(/(full-stack)/i).map((part, index) => index % 2 ? <span className="nowrap" key={index}>{part}</span> : part)}</span>
         </h1>
-        <p className="hero-lead">
-          I build web applications from the database to the interface: REST APIs with Java and Spring Boot,
-          platforms with Laravel, and front ends with Angular.
-        </p>
+        <p className="hero-lead">{hero.lead}</p>
         <div className="hero-actions">
-          <a className="hero-cta" href="#projects">View projects <ArrowDown size={20} aria-hidden="true" /></a>
-          <a className="hero-cta hero-cta-quiet" href="#contact">Get in touch <Mail size={18} aria-hidden="true" /></a>
+          <a className="hero-cta" href="#projects">{hero.projects} <ArrowDown size={20} aria-hidden="true" /></a>
+          <a className="hero-cta hero-cta-quiet" href="#contact">{hero.contact} <Mail size={18} aria-hidden="true" /></a>
           {profile.cv && (
             <a className="hero-cv" href={getAssetPath(profile.cv)} download>
-              Download CV <Download size={16} aria-hidden="true" />
+              {hero.cv} <Download size={16} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -73,7 +71,7 @@ export function HeroSection() {
       </div>
 
       <div className="hero-foot">
-        <p className="hero-slogan">Thoughtful code. Meaningful experiences.</p>
+        <p className="hero-slogan">{hero.slogan}</p>
       </div>
     </section>
   );

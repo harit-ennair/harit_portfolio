@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/assets";
 import { MotionDirector } from "@/components/motion-director";
 import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/hero-section";
+import { ContentProvider } from "@/components/content-provider";
 import { SelectedWork } from "@/components/selected-work";
 import { AnimatedSection } from "@/components/animated-section";
 import { AnimatedTimeline } from "@/components/animated-timeline";
@@ -14,33 +15,35 @@ import { BrandLockup } from "@/components/logo-mark";
 import { ContactSection } from "@/components/contact-section";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { EducationGallery } from "@/components/education-gallery";
-import { educationPhotos } from "@/data/education-photos";
+import { getContent } from "@/data/content";
+import { mainStack } from "@/data/portfolio";
+import { fill, type Locale } from "@/lib/i18n";
 import { homeJsonLd } from "@/lib/structured-data";
-import {
-  education,
-  experience,
-  mainStack,
-  skillGroups,
-  profile,
-} from "@/data/portfolio";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+/** Headings are set line by line. */
+const lines = (text: string[]) => text.map((line, index) => <Fragment key={line}>{index > 0 && <br />}{line}</Fragment>);
 
-const aboutFacts = [
-  { label: "Now", value: `${experience[0].role} at ${experience[0].company}` },
-  { label: "Training", value: education[0].school },
-  { label: "Based in", value: profile.location },
-  { label: "Built", value: "20+ web & software projects" },
-  { label: "Teamwork", value: "Agile / Scrum collaboration" },
-];
+export function HomePage({ locale }: { locale: Locale }) {
+  const { ui, profile, navigation, experience, education, educationPhotos, skillGroups, projects, caseStudies } = getContent(locale);
+  const { about, skills, resume } = ui;
+  const aboutFacts = [
+    { label: about.now, value: fill(about.nowValue, { role: experience[0].role, company: experience[0].company }) },
+    { label: about.training, value: education[0].school },
+    { label: about.based, value: profile.location },
+    { label: about.built, value: about.builtValue },
+    { label: about.team, value: about.teamValue },
+  ];
+  const work = projects.map((project) => {
+    const { facts, shots, demo } = caseStudies[project.slug];
+    return { ...project, facts, shots, hasDemo: Boolean(demo) };
+  });
 
-export default function Home() {
   return (
-    <>
-      <JsonLd data={homeJsonLd()} />
+    <ContentProvider value={{ locale, ui, profile, navigation }}>
+      <JsonLd data={homeJsonLd(locale)} />
       <ScrollProgress />
       <a href="#main" className="skip-link">
-        Skip to content
+        {ui.nav.skip}
       </a>
       <Navbar />
       <main id="main">
@@ -49,38 +52,24 @@ export default function Home() {
 
         <section id="about" className="about section wrap">
           <AnimatedSection direction="left" className="section-rail">
-            <span>About</span>
-            <span>01 / Profile</span>
+            <span>{about.rail[0]}</span>
+            <span>{about.rail[1]}</span>
           </AnimatedSection>
           <div className="section-content">
             <AnimatedSection className="section-topline">
-              <h2>
-                GOOD SOFTWARE
-                <br />
-                STARTS WITH
-                <br />
-                THE PROBLEM.
-              </h2>
+              <h2>{lines(about.heading)}</h2>
               <span className="line-stroke" />
             </AnimatedSection>
             <div className="about-columns">
-              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair, full-stack web developer in Morocco" /></figure>
+              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt={about.photo} /></figure>
               <div className="about-story">
                 <AnimatedSection delay={0.1}>
                   <p className="about-lead">
-                    {["I turn complex requirements into", "clear, useful digital experiences."].map(line => <span className="type-mask" key={line}><span data-about-line>{line} </span></span>)}
+                    {about.lead.map(line => <span className="type-mask" key={line}><span data-about-line>{line} </span></span>)}
                   </p>
                 </AnimatedSection>
                 <AnimatedSection delay={0.2} className="body-copy">
-                  <p>
-                    I’m a full-stack web developer in Morocco and a YouCode graduate.
-                    My work spans interfaces and backend systems, with experience in Java,
-                    Spring Boot, Angular, Laravel, and React.
-                  </p>
-                  <p>
-                    I value thoughtful collaboration, continuous learning, and
-                    the details that make an application dependable.
-                  </p>
+                  {about.body.map((text) => <p key={text}>{text}</p>)}
                 </AnimatedSection>
                 <dl className="about-facts">
                   {aboutFacts.map((fact) => (
@@ -95,18 +84,14 @@ export default function Home() {
           </div>
         </section>
 
-        <SelectedWork />
+        <SelectedWork projects={work} />
 
         <section id="skills" className="skills section">
           <div className="wrap skills-layout">
             <AnimatedSection className="skills-heading">
-              <span>03 / Skills</span>
-              <h2>
-                TOOLS &amp;
-                <br />
-                SKILLS.
-              </h2>
-              <p>The highlighted technologies are the ones behind the projects above.</p>
+              <span>{skills.rail}</span>
+              <h2>{lines(skills.heading)}</h2>
+              <p>{skills.note}</p>
             </AnimatedSection>
             <div className="skills-list"><span className="skill-divider" aria-hidden="true" />
               <SkillBadges groups={skillGroups} highlighted={mainStack} />
@@ -116,21 +101,17 @@ export default function Home() {
 
         <section id="experience" className="resume section wrap" aria-labelledby="resume-heading">
           <AnimatedSection direction="left" className="section-rail">
-            <span>Experience</span>
-            <span>04 / Practice</span>
+            <span>{resume.rail[0]}</span>
+            <span>{resume.rail[1]}</span>
           </AnimatedSection>
           <div className="section-content">
             <AnimatedSection className="section-topline">
-              <h2 id="resume-heading">
-                WORK &amp;
-                <br />
-                LEARNING.
-              </h2>
-              <p className="resume-context">Experience, education, and moments from YouCode and Cultur.Ed.</p>
+              <h2 id="resume-heading">{lines(resume.heading)}</h2>
+              <p className="resume-context">{resume.context}</p>
             </AnimatedSection>
             <div className="resume-layout">
               <section className="resume-column" aria-labelledby="experience-heading">
-                <h3 id="experience-heading">Experience</h3>
+                <h3 id="experience-heading">{resume.experience}</h3>
                 <AnimatedTimeline>
                   {experience.map((job) => (
                     <article className="resume-item" key={job.company}>
@@ -148,7 +129,7 @@ export default function Home() {
                 </AnimatedTimeline>
               </section>
               <section className="education-column" aria-labelledby="education-heading">
-                <h3 id="education-heading">Education</h3>
+                <h3 id="education-heading">{resume.education}</h3>
                 <AnimatedTimeline>
                   {education.map((item, index) => (
                     <article className="education-item" key={item.title}>
@@ -170,20 +151,20 @@ export default function Home() {
           </div>
         </section>
 
-        <FaqSection />
+        <FaqSection locale={locale} />
 
-        <ContactSection />
+        <ContactSection locale={locale} />
       </main>
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <a href="#top">
-            <BrandLockup>Harit Ennair<span>.</span></BrandLockup>
+            <BrandLockup>{profile.name}<span>.</span></BrandLockup>
           </a>
           <p>{profile.role} · {profile.location}</p>
-          <a href="#top">Back to top</a>
+          <a href="#top">{ui.footer.top}</a>
         </div>
       </footer>
-    </>
+    </ContentProvider>
   );
 }

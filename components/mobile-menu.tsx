@@ -3,10 +3,13 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { navigation } from "@/data/portfolio";
+import { useContent } from "@/components/content-provider";
 import { duration, ease } from "@/lib/animations";
+import { languages } from "@/lib/i18n";
 
 export function MobileMenu() {
+  const { locale, ui, navigation } = useContent();
+  const slideFrom = languages[locale].dir === "rtl" ? 12 : -12;
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
@@ -17,7 +20,7 @@ export function MobileMenu() {
         ref={toggleRef}
         className="menu-toggle"
         type="button"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? ui.nav.close : ui.nav.open}
         aria-expanded={open}
         aria-controls="mobile-navigation"
         onClick={() => setOpen(!open)}
@@ -53,7 +56,7 @@ export function MobileMenu() {
           <motion.nav
             id="mobile-navigation"
             className="mobile-nav"
-            aria-label="Mobile navigation"
+            aria-label={ui.nav.mobile}
             initial={reduceMotion ? false : { opacity: 0, y: -12, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -12, filter: "blur(4px)" }}
@@ -70,7 +73,7 @@ export function MobileMenu() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+                initial={reduceMotion ? false : { opacity: 0, x: slideFrom }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{
                   duration: 0.2,

@@ -2,8 +2,11 @@
 
 import type { MouseEvent } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useContent } from "@/components/content-provider";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const { ui } = useContent();
+
   function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -41,8 +44,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button type="button" className={`theme-toggle ${className}`} onClick={toggleTheme}>
       <Moon className="when-light" size={18} aria-hidden="true" />
       <Sun className="when-dark" size={18} aria-hidden="true" />
-      <span className="sr-only when-light">Switch to dark theme</span>
-      <span className="sr-only when-dark">Switch to light theme</span>
+      <span className="sr-only when-light">{ui.nav.dark}</span>
+      <span className="sr-only when-dark">{ui.nav.light}</span>
     </button>
   );
 }

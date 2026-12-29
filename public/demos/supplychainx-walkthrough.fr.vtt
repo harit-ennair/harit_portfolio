@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.493
+SupplyChainX est une API REST qui relie les achats, la production et la livraison.
+
+00:00:05.493 --> 00:00:07.837
+Elle compte cinquante-neuf endpoints.
+
+00:00:08.500 --> 00:00:11.354
+Sans token, chaque requête est refusée.
+
+00:00:11.354 --> 00:00:14.795
+Après la connexion, l’utilisateur en reçoit un.
+
+00:00:15.433 --> 00:00:20.995
+Côté approvisionnement, on ajoute un fournisseur, puis une matière première avec son stock minimum.
+
+00:00:24.067 --> 00:00:27.718
+Une commande fournisseur liste les matières à acheter.
+
+00:00:27.718 --> 00:00:30.559
+Son statut est suivi jusqu’à la réception.
+
+00:00:31.833 --> 00:00:34.462
+Côté production, on crée un produit.
+
+00:00:34.462 --> 00:00:41.181
+Sa nomenclature indique les besoins de chaque unité : deux kilos d’aluminium et six boulons.
+
+00:00:43.100 --> 00:00:48.581
+Cent unités demandent plus d’aluminium que le stock disponible, l’ordre est donc refusé.
+
+00:00:49.233 --> 00:00:51.228
+Quarante unités sont possibles.
+
+00:00:51.228 --> 00:00:55.156
+Dès le début de la production, les matières sortent du stock.
+
+00:00:57.133 --> 00:01:00.861
+À la fin, les quarante produits finis entrent en stock.
+
+00:01:01.500 --> 00:01:05.087
+Côté distribution, un client en commande quinze.
+
+00:01:05.087 --> 00:01:07.330
+Le stock baisse immédiatement.
+
+00:01:10.667 --> 00:01:15.265
+La livraison est ensuite planifiée, avec un véhicule, un chauffeur et un coût.
+
+00:01:15.900 --> 00:01:18.960
+Seuls les administrateurs gèrent les utilisateurs.
+
+00:01:18.960 --> 00:01:21.347
+Un planificateur qui essaie est refusé.
+
+00:01:24.900 --> 00:01:31.146
+À chaque push, GitHub Actions lance les tests, puis construit et publie l’image Docker.

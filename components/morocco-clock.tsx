@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useContent } from "@/components/content-provider";
 
 // Morocco has used GMT all year since 20 September 2026. Older browsers still place
 // Africa/Casablanca at GMT+1, so UTC is used directly.
@@ -15,6 +16,7 @@ function subscribe(onChange: () => void) {
 
 /** Local time in Morocco. The static page has no time, so the hands appear in the browser. */
 export function MoroccoClock() {
+  const { ui } = useContent();
   const time = useSyncExternalStore(subscribe, () => format.format(new Date()), () => "");
   const [hours, minutes] = time.split(":").map(Number);
 
@@ -33,7 +35,7 @@ export function MoroccoClock() {
         )}
         <circle cx="100" cy="100" r="6" fill="#ff4b16" />
       </svg>
-      <p><span>My local time in Morocco</span><strong>{time || "--:--"}</strong></p>
+      <p><span>{ui.contact.clock}</span><strong>{time || "--:--"}</strong></p>
     </div>
   );
 }

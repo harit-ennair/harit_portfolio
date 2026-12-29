@@ -6,6 +6,8 @@ const basePath =
 
 const nextConfig: NextConfig = {
   output: "export",
+  // English and the translated pages have separate root layouts, so the 404 page stands on its own.
+  experimental: { globalNotFound: true },
   basePath,
   images: {
     unoptimized: true,

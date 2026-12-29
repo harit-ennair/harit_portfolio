@@ -1,8 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useContent } from "@/components/content-provider";
+import { languages } from "@/lib/i18n";
 
 export function ScrollProgress() {
+  const { locale } = useContent();
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -23,7 +26,7 @@ export function ScrollProgress() {
         right: 0,
         height: 2,
         background: "var(--orange)",
-        transformOrigin: "left",
+        transformOrigin: languages[locale].dir === "rtl" ? "right" : "left",
         scaleX,
         zIndex: 100,
       }}
