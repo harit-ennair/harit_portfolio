@@ -96,8 +96,8 @@ export function HeroRadarRings() {
         top: "calc(50% + 0.75rem)",
         left: "50%",
         transform: "translate(-50%, -50%)",
-        width: "1800px",
-        height: "1800px",
+        width: "112.5rem",
+        height: "112.5rem",
         pointerEvents: "none",
         zIndex: -1,
       }}
