@@ -103,19 +103,20 @@ export default async function CaseStudyPage({ params }: Props) {
           <section id="demo" className={styles.media} aria-labelledby="demo-heading">
             <h2 id="demo-heading">See it running</h2>
             <figure>
-              <video controls muted playsInline preload="none" width={study.demo.width} height={study.demo.height} poster={getAssetPath(study.demo.poster)} aria-label={study.demo.label}>
+              <video controls playsInline preload="none" width={study.demo.width} height={study.demo.height} poster={getAssetPath(study.demo.poster)} aria-label={study.demo.label}>
                 <source src={getAssetPath(study.demo.src)} type="video/mp4" />
+                <track kind="captions" src={getAssetPath(study.demo.captions)} srcLang="en" label="English" />
               </video>
               <figcaption>{study.demo.caption}</figcaption>
             </figure>
-            <div className={styles.shots}>
-              {study.shots?.map((shot) => (
+            {study.shots && <div className={styles.shots}>
+              {study.shots.map((shot) => (
                 <figure key={shot.src}>
                   <Image src={getAssetPath(shot.src)} width={shot.width} height={shot.height} alt={shot.alt} />
                   <figcaption>{shot.caption}</figcaption>
                 </figure>
               ))}
-            </div>
+            </div>}
             <p className={styles.note}>Recorded on my machine with demo data. The names, scores, and records are fictional.</p>
           </section>
         )}

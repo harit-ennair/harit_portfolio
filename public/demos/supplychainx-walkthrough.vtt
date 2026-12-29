@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.865
+Supply Chain X is a REST API that connects purchasing, production and delivery.
+
+00:00:05.865 --> 00:00:07.837
+It has fifty-nine endpoints.
+
+00:00:08.500 --> 00:00:11.724
+Without a token, every request is refused.
+
+00:00:11.724 --> 00:00:14.795
+After signing in, the user receives one.
+
+00:00:15.433 --> 00:00:20.995
+In procurement, we add a supplier, then a raw material with its minimum stock.
+
+00:00:24.067 --> 00:00:26.999
+A supply order lists the materials to buy.
+
+00:00:26.999 --> 00:00:30.559
+Its status is followed until the order is received.
+
+00:00:31.833 --> 00:00:34.515
+In production, we create a product.
+
+00:00:34.515 --> 00:00:41.181
+Its bill of materials says what each unit needs: two kilos of aluminium, and six bolts.
+
+00:00:43.100 --> 00:00:48.581
+One hundred units need more aluminium than we have, so the order is refused.
+
+00:00:49.233 --> 00:00:50.975
+Forty units are possible.
+
+00:00:50.975 --> 00:00:55.156
+As soon as production starts, the materials leave the stock.
+
+00:00:57.133 --> 00:01:00.861
+When it ends, the forty finished products enter the stock.
+
+00:01:01.500 --> 00:01:05.082
+In distribution, a customer orders fifteen of them.
+
+00:01:05.082 --> 00:01:07.330
+The stock goes down immediately.
+
+00:01:10.667 --> 00:01:15.265
+The delivery is then planned, with a vehicle, a driver and a cost.
+
+00:01:15.900 --> 00:01:18.864
+Only administrators can manage users.
+
+00:01:18.864 --> 00:01:21.347
+A planner who tries is refused.
+
+00:01:24.900 --> 00:01:31.147
+On every push, GitHub Actions runs the tests, then builds and publishes the Docker image.

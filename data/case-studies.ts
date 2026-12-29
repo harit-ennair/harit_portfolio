@@ -6,7 +6,7 @@ export type CaseStudy = {
   role: string[];
   /** What exists today. No usage or impact figures: none were measured. */
   result: string[];
-  demo?: { src: string; poster: string; width: number; height: number; label: string; caption: string };
+  demo?: { src: string; poster: string; captions: string; width: number; height: number; label: string; caption: string };
   shots?: Media[];
   facts: { value: string; label: string }[];
   flow: { title: string; text: string }[];
@@ -31,6 +31,11 @@ export const caseStudies: Record<string, CaseStudy> = {
       "An order that the stock cannot cover is refused, and stock levels follow the status of each order.",
       "Every change goes through the same automated path, from tests to a Docker image.",
     ],
+    demo: {
+      src: "/demos/supplychainx-walkthrough.mp4", poster: "/demos/supplychainx-walkthrough.webp", captions: "/demos/supplychainx-walkthrough.vtt", width: 1920, height: 1200,
+      label: "Narrated walkthrough of the SupplyChainX API",
+      caption: "1 minute 30, with sound: from the supplier to the delivery. The API has no interface of its own, so I send live requests from a small console made for this video.",
+    },
     facts: [
       { value: "3", label: "Business modules" },
       { value: "59", label: "REST endpoints" },
@@ -68,9 +73,9 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Employees get their score as soon as they submit, and admins find it in the dashboard.",
     ],
     demo: {
-      src: "/demos/aptiv-demo-remotion.mp4", poster: "/demos/aptiv-demo-remotion.webp", width: 1280, height: 800,
-      label: "Demo of the Aptiv quiz application",
-      caption: "19 seconds, no sound: answering a three-question test and reviewing the score. The interface is in French.",
+      src: "/demos/aptiv-walkthrough.mp4", poster: "/demos/aptiv-walkthrough.webp", captions: "/demos/aptiv-walkthrough.vtt", width: 1920, height: 1200,
+      label: "Narrated walkthrough of the Aptiv quiz application",
+      caption: "2 minutes, with sound: taking a test, then every section of the admin dashboard. The narration is in English and the interface is in French.",
     },
     shots: [
       { src: "/projects/aptiv-question.webp", width: 1440, height: 900, alt: "A test in progress: the first of three questions, with one answer selected and a progress bar.", caption: "Taking a test, one question at a time." },
@@ -112,9 +117,9 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Staff can see who is on site, review the attendance of an activity, and correct a status in one click.",
     ],
     demo: {
-      src: "/demos/inspire-demo-remotion.mp4", poster: "/demos/inspire-demo-remotion.webp", width: 1280, height: 800,
-      label: "Demo of the Inspire Environment application",
-      caption: "18 seconds, no sound: finding a student, then correcting attendance in place.",
+      src: "/demos/inspire-walkthrough.mp4", poster: "/demos/inspire-walkthrough.webp", captions: "/demos/inspire-walkthrough.vtt", width: 1920, height: 1200,
+      label: "Narrated walkthrough of the Inspire Environment application",
+      caption: "2 minutes, with sound: the application as an admin, a staff member, and a student.",
     },
     shots: [
       { src: "/projects/inspire-presence.webp", width: 1440, height: 900, alt: "Presence list: each student with a status, check-in time, and check-out time.", caption: "Presence: who is on site today." },

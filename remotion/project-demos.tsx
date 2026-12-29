@@ -1,184 +1,132 @@
-import {
-  AbsoluteFill,
-  Composition,
-  Img,
-  OffthreadVideo,
-  Sequence,
-  interpolate,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
+import { AbsoluteFill, Audio, Composition, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from "remotion";
+import aptivTimeline from "./aptiv-timeline.json";
+import inspireTimeline from "./inspire-timeline.json";
+import supplyChainXTimeline from "./supplychainx-timeline.json";
 
-const WIDTH = 1280;
-const HEIGHT = 800;
+// The footage fills the frame. The caption bar sits below it, so it never covers the interface.
 const FPS = 30;
-const INTRO_FRAMES = 60;
-const OUTRO_FRAMES = 60;
+const WIDTH = 1920;
+const FOOTAGE_HEIGHT = 1080;
+const BAR_HEIGHT = 120;
+const FOOTAGE_SCALE = 1.5; // recorded in a 1280 x 720 window at 1.5x
+const END_HOLD_FRAMES = 30;
+const CLICK_FRAMES = 14;
 
-type DemoProps = {
-  project: "Aptiv Quiz" | "Inspire Environment";
-  eyebrow: string;
-  headline: string;
-  summary: string;
-  accent: string;
-  video: string;
-  videoFrames: number;
-  screenshots: [string, string];
-  chapters: [string, string, string];
-  closingTitle: string;
-  closingSummary: string;
-  openingFooter: string;
+type Timeline = {
+  footage: string;
+  audio: string; // narration and music, already mixed
+  frames: number;
+  scenes: { frame: number; label: string; role: string }[];
+  cursor: number[][]; // [frame, x, y]
+  clicks: number[][];
 };
 
-const aptiv: DemoProps = {
-  project: "Aptiv Quiz",
-  eyebrow: "INTERNAL ASSESSMENT PLATFORM",
-  headline: "From question\nto result.",
-  summary: "A three-question candidate flow, with scoring ready on submission.",
-  accent: "#ff5a1f",
-  video: "demos/aptiv-demo.mp4",
-  videoFrames: 446,
-  screenshots: ["projects/aptiv-question.webp", "projects/aptiv-dashboard.webp"],
-  chapters: ["Answer a single-choice question", "Apply exact multi-answer scoring", "Submit and review the result"],
-  closingTitle: "A clear result.\nReady to review.",
-  closingSummary: "Candidates take the assessment. Admins manage questions and review results.",
-  openingFooter: "CANDIDATE FLOW  →  ADMIN VIEW",
-};
+type DemoProps = { project: string; accent: string; timeline: Timeline };
 
-const inspire: DemoProps = {
-  project: "Inspire Environment",
-  eyebrow: "PRESENCE & ACTIVITY ATTENDANCE",
-  headline: "Know who’s\non site.",
-  summary: "Find a student, review an activity, and correct attendance in place.",
-  accent: "#e4522c",
-  video: "demos/inspire-demo.mp4",
-  videoFrames: 408,
-  screenshots: ["projects/inspire-presence.webp", "projects/inspire-attendance.webp"],
-  chapters: ["Find a student in the register", "Review activity attendance", "Update a status and save"],
-  closingTitle: "Presence and\nattendance, clear.",
-  closingSummary: "Site check-ins and activity attendance stay distinct and easy to review.",
-  openingFooter: "PRESENCE REGISTER  →  ACTIVITY ATTENDANCE",
-};
+function lastIndexAt(points: number[][], frame: number) {
+  let low = 0;
+  let high = points.length - 1;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (points[middle][0] <= frame) low = middle;
+    else high = middle - 1;
+  }
+  return low;
+}
 
-const clip = { border: "1px solid rgba(255,255,255,.12)", borderRadius: 14, overflow: "hidden" as const };
-const font = "Arial, Helvetica, sans-serif";
-
-function Opening({ data }: { data: DemoProps }) {
+function Cursor({ timeline, accent }: { timeline: Timeline; accent: string }) {
   const frame = useCurrentFrame();
-  const titleY = interpolate(frame, [0, 18], [18, 0], { extrapolateRight: "clamp" });
-  const titleOpacity = interpolate(frame, [0, 14], [0, 1], { extrapolateRight: "clamp" });
-  const imageScale = interpolate(frame, [0, INTRO_FRAMES], [1.025, 1], { extrapolateRight: "clamp" });
+  const index = lastIndexAt(timeline.cursor, frame);
+  const from = timeline.cursor[index];
+  const to = timeline.cursor[index + 1] ?? from;
+  // Points are only logged while the pointer moves; a long gap means it stayed still.
+  const progress = to[0] > from[0] && to[0] - from[0] < 4 ? Math.max(0, Math.min(1, (frame - from[0]) / (to[0] - from[0]))) : 0;
+  const x = (from[1] + (to[1] - from[1]) * progress) * FOOTAGE_SCALE;
+  const y = (from[2] + (to[2] - from[2]) * progress) * FOOTAGE_SCALE;
+  const click = timeline.clicks.find(([at]) => frame >= at && frame < at + CLICK_FRAMES);
+  const press = click ? interpolate(frame - click[0], [0, 3, CLICK_FRAMES], [1, 0.84, 1]) : 1;
 
   return (
-    <AbsoluteFill style={{ background: "#101114", color: "#f6f4f1", fontFamily: font, padding: "52px 72px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #37373b", paddingBottom: 18 }}>
-        <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: ".18em" }}>{data.project.toUpperCase()}</span>
-        <span style={{ color: "#a5a3a0", fontSize: 12, letterSpacing: ".1em" }}>PROJECT WALKTHROUGH&nbsp;&nbsp; / &nbsp;&nbsp;01</span>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "0.94fr 1.06fr", gap: 56, alignItems: "center", height: 620 }}>
-        <div style={{ opacity: titleOpacity, transform: `translateY(${titleY}px)` }}>
-          <span style={{ color: data.accent, fontSize: 13, fontWeight: 700, letterSpacing: ".13em" }}>{data.eyebrow}</span>
-          <h1 style={{ whiteSpace: "pre-line", fontSize: 74, lineHeight: .98, letterSpacing: "-.065em", fontWeight: 650, margin: "22px 0 24px" }}>{data.headline}</h1>
-          <p style={{ maxWidth: 420, color: "#b5b4b2", fontSize: 19, lineHeight: 1.5 }}>{data.summary}</p>
-          <div style={{ width: 74, height: 4, background: data.accent, marginTop: 34 }} />
-          <p style={{ marginTop: 19, color: "#88878a", fontSize: 12, letterSpacing: ".12em" }}>REAL PROJECT FOOTAGE&nbsp;&nbsp; · &nbsp;&nbsp;NO AUDIO</p>
-        </div>
-        <div style={{ position: "relative", height: 500 }}>
-          <div style={{ ...clip, position: "absolute", width: 470, height: 294, top: 20, left: 12, transform: `rotate(-2deg) scale(${imageScale})`, boxShadow: "0 28px 80px rgba(0,0,0,.42)" }}>
-            <Img src={staticFile(data.screenshots[0])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          </div>
-          <div style={{ ...clip, position: "absolute", width: 400, height: 250, right: 0, bottom: 16, transform: `rotate(2deg) scale(${imageScale})`, boxShadow: "0 28px 80px rgba(0,0,0,.5)" }}>
-            <Img src={staticFile(data.screenshots[1])} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          </div>
-          <span style={{ position: "absolute", left: 0, bottom: -2, color: data.accent, fontSize: 12, fontWeight: 700, letterSpacing: ".12em" }}>{data.openingFooter}</span>
-        </div>
-      </div>
-      <div style={{ position: "absolute", bottom: 30, left: 72, right: 72, display: "flex", justifyContent: "space-between", color: "#77767a", fontSize: 11, letterSpacing: ".1em" }}>
-        <span>HARIT ENNAIR&nbsp; / &nbsp;SELECTED WORK</span><span>01 — 03</span>
-      </div>
-    </AbsoluteFill>
+    <>
+      {click && (
+        <div
+          style={{
+            position: "absolute",
+            left: click[1] * FOOTAGE_SCALE - 44,
+            top: click[2] * FOOTAGE_SCALE - 44,
+            width: 88,
+            height: 88,
+            borderRadius: "50%",
+            border: `5px solid ${accent}`,
+            opacity: interpolate(frame - click[0], [0, CLICK_FRAMES], [0.95, 0]),
+            transform: `scale(${interpolate(frame - click[0], [0, CLICK_FRAMES], [0.25, 1])})`,
+          }}
+        />
+      )}
+      <svg width={42} height={54} viewBox="0 0 28 36" style={{ position: "absolute", left: x - 3, top: y - 3, transform: `scale(${press})`, transformOrigin: "3px 3px", filter: "drop-shadow(0 3px 5px rgba(0,0,0,.35))" }}>
+        <path d="M2 2v25l6.4-5.8 4.3 10 4.6-2-4.3-9.8 8.8-.6L2 2z" fill="#171717" stroke="#fff" strokeWidth={2} strokeLinejoin="round" />
+      </svg>
+    </>
   );
 }
 
-function Footage({ data }: { data: DemoProps }) {
+function CaptionBar({ project, accent, timeline }: DemoProps) {
   const frame = useCurrentFrame();
-  const progress = frame / data.videoFrames;
-  const chapterIndex = frame < data.videoFrames * .27 ? 0 : frame < data.videoFrames * .57 ? 1 : 2;
+  const { scenes } = timeline;
+  const end = timeline.frames;
+  const current = Math.max(0, scenes.findLastIndex((scene) => scene.frame <= frame));
+  const scene = scenes[current];
+  const enter = interpolate(frame - scene.frame, [0, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ background: "#101114", color: "#f6f4f1", fontFamily: font }}>
-      <div style={{ position: "absolute", left: 64, right: 64, top: 24, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-        <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: ".16em" }}>{data.project.toUpperCase()}</span>
-        <span style={{ color: "#a5a3a0", fontSize: 12, letterSpacing: ".1em" }}>LIVE FLOW&nbsp;&nbsp; / &nbsp;&nbsp;02</span>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: BAR_HEIGHT, background: "#171717", color: "#f7f6f3", fontFamily: "Arial, Helvetica, sans-serif" }}>
+      <div style={{ display: "flex", gap: 6, height: 8 }}>
+        {scenes.map((item, index) => {
+          const next = scenes[index + 1]?.frame ?? end;
+          const fill = interpolate(frame, [item.frame, next], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <div key={item.frame} style={{ flex: next - item.frame, background: "#3a3a3a" }}>
+              <div style={{ width: `${fill}%`, height: "100%", background: accent }} />
+            </div>
+          );
+        })}
       </div>
-      <div style={{ position: "absolute", left: 64, top: 58, width: 1152, height: 720, ...clip, boxShadow: "0 24px 65px rgba(0,0,0,.42)" }}>
-        <OffthreadVideo src={staticFile(data.video)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: "auto 0 0", height: 112, background: "linear-gradient(transparent, rgba(7,8,11,.88))" }} />
-        <div style={{ position: "absolute", left: 30, bottom: 26, display: "flex", alignItems: "center", gap: 16 }}>
-          <span style={{ width: 4, height: 34, background: data.accent }} />
-          <div>
-            <span style={{ display: "block", color: "#c8c6c2", fontSize: 10, fontWeight: 700, letterSpacing: ".14em" }}>STEP 0{chapterIndex + 1}</span>
-            <span style={{ display: "block", marginTop: 5, fontSize: 20, fontWeight: 600 }}>{data.chapters[chapterIndex]}</span>
-          </div>
-        </div>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 3, background: "rgba(255,255,255,.2)" }}>
-          <div style={{ height: "100%", width: `${Math.min(100, progress * 100)}%`, background: data.accent }} />
-        </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 28, height: BAR_HEIGHT - 8, padding: "0 48px" }}>
+        <span style={{ background: accent, color: "#171717", fontSize: 26, fontWeight: 700, padding: "9px 18px", whiteSpace: "nowrap" }}>{scene.role}</span>
+        <span style={{ flex: 1, fontSize: 40, fontWeight: 700, letterSpacing: "-.015em", whiteSpace: "nowrap", opacity: enter, transform: `translateY(${(1 - enter) * 12}px)` }}>{scene.label}</span>
+        <span style={{ color: "#bdbbb6", fontSize: 26, whiteSpace: "nowrap" }}>{project}</span>
+        <span style={{ fontSize: 26, fontWeight: 700, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{current + 1} / {scenes.length}</span>
       </div>
-      <div style={{ position: "absolute", bottom: 22, left: 64, right: 64, display: "flex", justifyContent: "space-between", color: "#77767a", fontSize: 11, letterSpacing: ".1em" }}>
-        <span>SCREEN RECORDING&nbsp; / &nbsp;DEMO DATA</span><span>02 — 03</span>
+    </div>
+  );
+}
+
+function ProjectDemo(props: DemoProps) {
+  const { timeline, accent } = props;
+  return (
+    <AbsoluteFill style={{ background: "#171717" }}>
+      <div style={{ position: "absolute", inset: `0 0 ${BAR_HEIGHT}px`, overflow: "hidden" }}>
+        <OffthreadVideo muted src={staticFile(timeline.footage)} style={{ width: WIDTH, height: FOOTAGE_HEIGHT }} />
+        <Cursor timeline={timeline} accent={accent} />
       </div>
+      <CaptionBar {...props} />
+      <Audio src={staticFile(timeline.audio)} />
     </AbsoluteFill>
   );
 }
 
-function Closing({ data }: { data: DemoProps }) {
-  const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 18], [0, 1], { extrapolateRight: "clamp" });
-  const y = interpolate(frame, [0, 18], [14, 0], { extrapolateRight: "clamp" });
-
-  return (
-    <AbsoluteFill style={{ background: "#101114", color: "#f6f4f1", fontFamily: font, padding: "52px 72px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #37373b", paddingBottom: 18 }}>
-        <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: ".18em" }}>{data.project.toUpperCase()}</span>
-        <span style={{ color: "#a5a3a0", fontSize: 12, letterSpacing: ".1em" }}>BUILT END TO END&nbsp;&nbsp; / &nbsp;&nbsp;03</span>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "0.8fr 1.2fr", gap: 56, alignItems: "center", height: 620, opacity, transform: `translateY(${y}px)` }}>
-        <div>
-          <span style={{ color: data.accent, fontSize: 13, fontWeight: 700, letterSpacing: ".13em" }}>THE OUTCOME</span>
-          <h2 style={{ whiteSpace: "pre-line", fontSize: 62, lineHeight: 1, letterSpacing: "-.06em", fontWeight: 650, margin: "20px 0" }}>{data.closingTitle}</h2>
-          <p style={{ maxWidth: 390, color: "#b5b4b2", fontSize: 18, lineHeight: 1.5 }}>{data.closingSummary}</p>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 30, color: "#929195", fontSize: 12, letterSpacing: ".08em" }}>
-            <span style={{ width: 8, height: 8, borderRadius: "50%", background: data.accent }} />
-            <span>REAL APPLICATION SCREENS</span>
-          </div>
-        </div>
-        <div style={{ ...clip, boxShadow: "0 28px 80px rgba(0,0,0,.44)" }}>
-          <Img src={staticFile(data.screenshots[1])} style={{ display: "block", width: "100%", height: "auto" }} />
-        </div>
-      </div>
-      <div style={{ position: "absolute", bottom: 30, left: 72, right: 72, display: "flex", justifyContent: "space-between", color: "#77767a", fontSize: 11, letterSpacing: ".1em" }}>
-        <span>HARIT ENNAIR&nbsp; / &nbsp;SELECTED WORK</span><span>03 — 03</span>
-      </div>
-    </AbsoluteFill>
-  );
-}
-
-function ProjectDemo({ data }: { data: DemoProps }) {
-  return (
-    <AbsoluteFill>
-      <Sequence durationInFrames={INTRO_FRAMES}><Opening data={data} /></Sequence>
-      <Sequence from={INTRO_FRAMES} durationInFrames={data.videoFrames}><Footage data={data} /></Sequence>
-      <Sequence from={INTRO_FRAMES + data.videoFrames} durationInFrames={OUTRO_FRAMES}><Closing data={data} /></Sequence>
-    </AbsoluteFill>
-  );
-}
+const demos: { id: string; props: DemoProps }[] = [
+  { id: "AptivDemo", props: { project: "Aptiv Quiz", accent: "#ff6a33", timeline: aptivTimeline } },
+  { id: "InspireDemo", props: { project: "Inspire Environment", accent: "#ff6a33", timeline: inspireTimeline } },
+  { id: "SupplyChainXDemo", props: { project: "SupplyChainX", accent: "#ff6a33", timeline: supplyChainXTimeline } },
+];
 
 export function ProjectDemoCompositions() {
   return (
     <>
-      <Composition id="AptivDemo" component={ProjectDemo} durationInFrames={INTRO_FRAMES + aptiv.videoFrames + OUTRO_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ data: aptiv }} />
-      <Composition id="InspireDemo" component={ProjectDemo} durationInFrames={INTRO_FRAMES + inspire.videoFrames + OUTRO_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{ data: inspire }} />
+      {demos.map(({ id, props }) => (
+        <Composition key={id} id={id} component={ProjectDemo} durationInFrames={props.timeline.frames + END_HOLD_FRAMES} fps={FPS} width={WIDTH} height={FOOTAGE_HEIGHT + BAR_HEIGHT} defaultProps={props} />
+      ))}
     </>
   );
 }

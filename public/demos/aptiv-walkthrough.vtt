@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.495
+Aptiv Quiz tests production employees.
+
+00:00:03.495 --> 00:00:06.270
+They start by choosing a process.
+
+00:00:06.933 --> 00:00:10.754
+Then they search for a category, and open its test.
+
+00:00:11.400 --> 00:00:13.678
+They register with their ID number.
+
+00:00:13.678 --> 00:00:17.973
+If the test was already taken, a warning shows the previous score.
+
+00:00:18.633 --> 00:00:26.099
+Each test mixes single choice questions, questions with an image, and questions with several correct answers.
+
+00:00:26.099 --> 00:00:30.141
+A timer runs, and employees can go back before they submit.
+
+00:00:30.967 --> 00:00:33.940
+The score appears as soon as the test is submitted.
+
+00:00:34.600 --> 00:00:37.352
+Administrators sign in to their own portal.
+
+00:00:38.000 --> 00:00:42.623
+The dashboard brings together users, results and trainer performance.
+
+00:00:42.623 --> 00:00:47.046
+Changing the period updates the charts without reloading the page.
+
+00:00:47.700 --> 00:00:50.383
+One click exports it to PowerPoint.
+
+00:00:51.033 --> 00:00:58.255
+Super administrators create accounts, choose each person's role, and find any user with the search.
+
+00:01:00.000 --> 00:01:03.507
+Trainers are listed with the tests they supervised.
+
+00:01:04.167 --> 00:01:09.358
+Every employee has a full profile, with their average score and test history.
+
+00:01:10.467 --> 00:01:13.151
+Production processes are managed here.
+
+00:01:13.151 --> 00:01:15.694
+A new one is added in a few seconds.
+
+00:01:17.333 --> 00:01:21.897
+Each process has its own categories, which can be created and filtered.
+
+00:01:24.500 --> 00:01:27.144
+Questions are written in a simple form.
+
+00:01:27.144 --> 00:01:32.366
+It accepts text or an image, up to six answers, and one or more correct ones.
+
+00:01:32.366 --> 00:01:34.604
+Then the question joins the bank.
+
+00:01:38.767 --> 00:01:43.458
+Filters by process and category keep the bank easy to browse.
+
+00:01:44.100 --> 00:01:49.569
+Results can be searched by name, and each test opens with its full details.
+
+00:01:51.033 --> 00:01:54.668
+Filters narrow the list, and it exports to Excel.
+
+00:01:55.333 --> 00:02:00.802
+Finally, everyone can update their profile and password, then sign out.
