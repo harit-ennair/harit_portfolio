@@ -14,6 +14,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # Public key that proves to IndexNow (Bing and others) that this site sent the update.
+  INDEXNOW_KEY: 8f6bade01090f23a5d4cf2184b9bb9cc
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,6 +38,8 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
+      - run: printf "%s" "$INDEXNOW_KEY" > "out/$INDEXNOW_KEY.txt"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
@@ -47,3 +53,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Tell IndexNow about the updated pages
+        continue-on-error: true
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          sleep 20
+          site="${SITE%/}"
+          host="${site#*://}"
+          curl -fsSL "$site/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+' \
+            | jq -R . | jq -s --arg host "$host" --arg key "$INDEXNOW_KEY" --arg loc "$site/$INDEXNOW_KEY.txt" \
+              '{host: $host, key: $key, keyLocation: $loc, urlList: .}' \
+            | curl -sS -o /dev/null -w "IndexNow: HTTP %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" --data-binary @- https://api.indexnow.org/indexnow
