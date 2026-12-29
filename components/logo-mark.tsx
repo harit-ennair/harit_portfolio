@@ -2,19 +2,19 @@
 
 import type { ReactNode } from "react";
 
-/** Animated HE monogram. Same geometry as public/logo.svg, split into strokes so each can draw in. */
+/** Animated HE monogram, turned a quarter clockwise. Same geometry as public/logo.svg, split into strokes so each can draw in. */
 const strokes = [
-  { x: 8, y: 12, width: 8, height: 40, draw: "up" },
-  { x: 28, y: 12, width: 8, height: 40, draw: "down" },
-  { x: 8, y: 28, width: 28, height: 8, draw: "across" },
-  { x: 28, y: 12, width: 28, height: 8, draw: "across" },
-  { x: 28, y: 28, width: 24, height: 8, draw: "across" },
-  { x: 28, y: 44, width: 28, height: 8, draw: "across" },
+  { x: 12, y: 8, width: 40, height: 8, draw: "right" },
+  { x: 12, y: 28, width: 40, height: 8, draw: "left" },
+  { x: 28, y: 8, width: 8, height: 28, draw: "down" },
+  { x: 12, y: 28, width: 8, height: 28, draw: "down" },
+  { x: 28, y: 28, width: 8, height: 24, draw: "down" },
+  { x: 44, y: 28, width: 8, height: 28, draw: "down" },
 ];
 
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg className={`logo-mark ${className}`} viewBox="8 12 48 40" aria-hidden="true">
+    <svg className={`logo-mark ${className}`} viewBox="12 8 40 48" aria-hidden="true">
       {strokes.map(({ draw, ...rect }, index) => <rect key={index} className={`logo-${draw}`} {...rect} />)}
     </svg>
   );

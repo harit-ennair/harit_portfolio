@@ -1948,13 +1948,13 @@ section.skills, .dark section.skills { background: transparent; }
 
 /* Animated HE logo */
 .brand-lockup { display: inline-flex; align-items: center; gap: .7rem; }
-.site-footer .logo-mark { height: 1.25rem; }
-.logo-mark { height: 1.75rem; width: auto; flex: none; fill: var(--orange); }
+.logo-mark { height: 2rem; width: auto; flex: none; fill: var(--orange); }
+.site-footer .logo-mark { height: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-mark rect { transform-box: fill-box; animation: logo-draw-x .45s cubic-bezier(.23, 1, .32, 1) both; }
-  .logo-mark .logo-up { transform-origin: bottom; animation-name: logo-draw-y; }
-  .logo-mark .logo-down { transform-origin: top; animation-name: logo-draw-y; animation-delay: .1s; }
-  .logo-mark .logo-across { transform-origin: left; }
+  .logo-mark rect { transform-box: fill-box; animation: logo-draw-y .45s cubic-bezier(.23, 1, .32, 1) both; }
+  .logo-mark .logo-right { transform-origin: left; animation-name: logo-draw-x; }
+  .logo-mark .logo-left { transform-origin: right; animation-name: logo-draw-x; animation-delay: .1s; }
+  .logo-mark .logo-down { transform-origin: top; }
   .logo-mark rect:nth-child(3) { animation-delay: .25s; }
   .logo-mark rect:nth-child(4) { animation-delay: .42s; }
   .logo-mark rect:nth-child(5) { animation-delay: .5s; }
@@ -1965,11 +1965,11 @@ section.skills, .dark section.skills { background: transparent; }
 
 /* Hero panel: the logo draws in, holds, wipes away and repeats. */
 .hero-accent { display: grid; place-items: center; }
-.hero-logo { width: 62%; height: auto; fill: #fff; }
+.hero-logo { width: 52%; height: auto; fill: #fff; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-logo rect { animation: hero-logo-x 6s infinite both; }
-  .hero-logo .logo-up { animation-name: hero-logo-up; }
-  .hero-logo .logo-down { animation-name: hero-logo-down; }
+  .hero-logo rect { animation: hero-logo-down 6s infinite both; }
+  .hero-logo .logo-right { animation-name: hero-logo-right; }
+  .hero-logo .logo-left { animation-name: hero-logo-left; }
   .hero-logo rect:nth-child(2) { animation-delay: .15s; }
   .hero-logo rect:nth-child(3) { animation-delay: .4s; }
   .hero-logo rect:nth-child(4) { animation-delay: .65s; }
@@ -1977,17 +1977,17 @@ section.skills, .dark section.skills { background: transparent; }
   .hero-logo rect:nth-child(6) { animation-delay: .9s; }
 }
 /* The origin flips while a stroke is full size, so it leaves in the direction it arrived. */
-@keyframes hero-logo-x {
+@keyframes hero-logo-right {
   0% { transform: scaleX(0); transform-origin: left; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
   12% { transform: none; transform-origin: left; animation-timing-function: step-end; }
   80% { transform: none; transform-origin: right; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
   89%, 100% { transform: scaleX(0); transform-origin: right; }
 }
-@keyframes hero-logo-up {
-  0% { transform: scaleY(0); transform-origin: bottom; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
-  12% { transform: none; transform-origin: bottom; animation-timing-function: step-end; }
-  80% { transform: none; transform-origin: top; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  89%, 100% { transform: scaleY(0); transform-origin: top; }
+@keyframes hero-logo-left {
+  0% { transform: scaleX(0); transform-origin: right; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  12% { transform: none; transform-origin: right; animation-timing-function: step-end; }
+  80% { transform: none; transform-origin: left; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+  89%, 100% { transform: scaleX(0); transform-origin: left; }
 }
 @keyframes hero-logo-down {
   0% { transform: scaleY(0); transform-origin: top; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
