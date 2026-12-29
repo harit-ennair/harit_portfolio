@@ -4,16 +4,10 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { useCallback, useRef, type MouseEvent as ReactMouseEvent } from "react";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { HeroRadarRings } from "@/components/hero-radar-rings";
-import { StackFlowPlayer } from "@/components/stack-flow-player";
+import { LogoMark } from "@/components/logo-mark";
 import { profile } from "@/data/portfolio";
 import { isTouchDevice } from "@/lib/animations";
 import { getAssetPath } from "@/lib/assets";
-
-const stackLayers = [
-  { role: "Interface", name: "Angular" },
-  { role: "API", name: "Spring Boot" },
-  { role: "Database", name: "MySQL" },
-];
 
 const mouseSpring = { stiffness: 60, damping: 20, mass: 0.8 };
 
@@ -74,14 +68,7 @@ export function HeroSection() {
       <div className="hero-side">
         <HeroRadarRings />
         <motion.div className="hero-accent" aria-hidden="true" style={{ x: offsetX, y: offsetY }}>
-          {/* A request travels from the interface to the database and back. */}
-          <span className="stack-rail"><span className="stack-pulse"><StackFlowPlayer /></span></span>
-          {stackLayers.map((layer) => (
-            <span className="stack-layer" key={layer.name}>
-              <small>{layer.role}</small>
-              <strong>{layer.name}</strong>
-            </span>
-          ))}
+          <LogoMark className="hero-logo" />
         </motion.div>
       </div>
 

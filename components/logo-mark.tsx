@@ -12,9 +12,9 @@ const strokes = [
   { x: 28, y: 44, width: 28, height: 8, draw: "across" },
 ];
 
-function LogoMark() {
+export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg className="logo-mark" viewBox="8 12 48 40" aria-hidden="true">
+    <svg className={`logo-mark ${className}`} viewBox="8 12 48 40" aria-hidden="true">
       {strokes.map(({ draw, ...rect }, index) => <rect key={index} className={`logo-${draw}`} {...rect} />)}
     </svg>
   );
