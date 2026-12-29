@@ -21,9 +21,18 @@ import {
   experience,
   mainStack,
   skillGroups,
+  profile,
 } from "@/data/portfolio";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const aboutFacts = [
+  { label: "Now", value: `${experience[0].role} at ${experience[0].company}` },
+  { label: "Training", value: education[0].school },
+  { label: "Based in", value: profile.location },
+  { label: "Built", value: "20+ web & software projects" },
+  { label: "Teamwork", value: "Agile / Scrum collaboration" },
+];
 
 export default function Home() {
   return (
@@ -56,28 +65,32 @@ export default function Home() {
             </AnimatedSection>
             <div className="about-columns">
               <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair, full-stack web developer in Casablanca" /></figure>
-              <AnimatedSection delay={0.1}>
-                <p className="about-lead">
-                  {["I turn complex", "requirements into", "clear, useful digital", "experiences."].map(line => <span className="type-mask" key={line}><span data-about-line>{line} </span></span>)}
-                </p>
-              </AnimatedSection>
-              <AnimatedSection delay={0.2} className="body-copy">
-                <p>
-                  I’m a full-stack web developer and YouCode graduate. My work
-                  spans interfaces and backend systems, with experience in Java,
-                  Spring Boot, Angular, Laravel, and React.
-                </p>
-                <p>
-                  I value thoughtful collaboration, continuous learning, and
-                  the details that make an application dependable.
-                </p>
-              </AnimatedSection>
-              <AnimatedSection delay={0.3}>
-                <p className="about-note">
-                  <span>20+ web &amp; software projects</span>
-                  <span>Agile / Scrum collaboration</span>
-                </p>
-              </AnimatedSection>
+              <div className="about-story">
+                <AnimatedSection delay={0.1}>
+                  <p className="about-lead">
+                    {["I turn complex requirements into", "clear, useful digital experiences."].map(line => <span className="type-mask" key={line}><span data-about-line>{line} </span></span>)}
+                  </p>
+                </AnimatedSection>
+                <AnimatedSection delay={0.2} className="body-copy">
+                  <p>
+                    I’m a full-stack web developer and YouCode graduate. My work
+                    spans interfaces and backend systems, with experience in Java,
+                    Spring Boot, Angular, Laravel, and React.
+                  </p>
+                  <p>
+                    I value thoughtful collaboration, continuous learning, and
+                    the details that make an application dependable.
+                  </p>
+                </AnimatedSection>
+                <dl className="about-facts">
+                  {aboutFacts.map((fact) => (
+                    <div className="about-fact" key={fact.label}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
         </section>

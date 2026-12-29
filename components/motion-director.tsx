@@ -17,7 +17,7 @@ export function MotionDirector() {
       }
       gsap.from(".identity-photo img", {...entrance, duration: 1.1, clipPath: "inset(47% 0)", scrollTrigger: trigger(document.querySelector(".identity-photo")!)});
       gsap.from(".identity-photo", {"--square-offset": "-12%", duration: 1, scrollTrigger: {trigger: ".identity-photo", start: "top 92%"}});
-      for (const selector of ["[data-about-line]", ".about-note span", ".skill-row"]) {
+      for (const selector of ["[data-about-line]", ".about-fact", ".skill-row"]) {
         items(selector).forEach((element, index) => {
           gsap.from(element, {...entrance, y: 16, opacity: .4, delay: Math.min(index, 4) * .04, scrollTrigger: trigger(element)});
         });

@@ -1,6 +1,6 @@
 import { Braces, PanelsTopLeft, Database, Wrench, PencilRuler } from "lucide-react";
 
-const icons = [Braces, PanelsTopLeft, Database, Wrench, PencilRuler];
+const icons = [Braces, PanelsTopLeft, Wrench, Database, PencilRuler];
 
 export function SkillBadges({ groups, highlighted }: { groups: { title: string; items: string[] }[]; highlighted: string[] }) {
   return <>{groups.map((group, index) => {

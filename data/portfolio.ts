@@ -59,8 +59,8 @@ export const mainStack = ["Java", "Spring Boot", "Angular", "Laravel", "MySQL", 
 export const skillGroups = [
   { title: "Backend", items: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "PHP", "Laravel", "REST APIs", "MVC"] },
   { title: "Frontend", items: ["Angular", "React", "Vue.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Blade"] },
-  { title: "Data & modeling", items: ["PostgreSQL", "MySQL", "SQL", "UML", "ERD"] },
   { title: "Tools & quality", items: ["Docker", "GitHub Actions", "SonarQube", "JaCoCo", "JUnit", "Maven", "Git", "GitHub", "Jira", "Agile / Scrum"] },
+  { title: "Data & modeling", items: ["PostgreSQL", "MySQL", "SQL", "UML", "ERD"] },
   { title: "Design", items: ["Figma", "Illustrator"] },
 ];
 
