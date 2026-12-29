@@ -2054,10 +2054,17 @@ section.skills, .dark section.skills { background: transparent; }
 
 
 /* Language switch */
-.language-switcher { display: flex; flex: none; }
-.language-switcher a { display: grid; place-items: center; min-width: 2.25rem; height: 2.75rem; font: 650 .8125rem/1 var(--font-arabic, "Hero Geist"), "Hero Geist", Arial, sans-serif; color: var(--muted); }
-.language-switcher a:hover { color: var(--accent-ink); }
-.language-switcher a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.language-switcher { position: relative; flex: none; font-size: .875rem; font-weight: 650; }
+.language-switcher summary { display: flex; align-items: center; justify-content: center; gap: .35rem; height: 2.5rem; padding-inline: .75rem .6rem; border: 1px solid #d0d0d6; border-radius: .5rem; cursor: pointer; list-style: none; user-select: none; transition: border-color .2s ease, color .2s ease; }
+.language-switcher summary::-webkit-details-marker { display: none; }
+.dark .language-switcher summary { border-color: #2e2e38; }
+.language-switcher summary:hover, .language-switcher[open] summary { border-color: var(--accent-ink); color: var(--accent-ink); }
+.language-switcher summary svg { transition: transform .2s ease; }
+.language-switcher[open] summary svg { transform: rotate(180deg); }
+.language-switcher ul { position: absolute; z-index: 60; top: calc(100% + .5rem); inset-inline-end: 0; min-width: 9.5rem; margin: 0; padding: .35rem; list-style: none; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); box-shadow: 0 12px 25px rgba(0, 0, 0, .12); }
+.language-switcher li a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding-inline: .75rem; border-radius: .3rem; font-family: "Hero Geist", var(--font-arabic, Arial), Arial, sans-serif; }
+.language-switcher li a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.language-switcher li a[aria-current] { color: var(--accent-ink); }
 @media (min-width: 761px) { .site-header .nav-layout { gap: 1.5rem; } }
 @media (max-width: 760px) {
   .site-header .nav-layout { gap: .6rem; }
@@ -2080,4 +2087,4 @@ section.skills, .dark section.skills { background: transparent; }
 
 /* Header: the language switch needs room on small screens. The menu still has a contact link. */
 @media (min-width: 761px) and (max-width: 1099px) { .site-header .nav-contact { display: none; } .desktop-nav a { white-space: nowrap; } }
-@media (max-width: 350px) { .site-header .nav-layout { gap: .25rem; } .language-switcher a { min-width: 1.75rem; } }
+@media (max-width: 350px) { .site-header .nav-layout { gap: .25rem; } }
