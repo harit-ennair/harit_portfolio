@@ -64,7 +64,7 @@ export default function Home() {
               <span className="line-stroke" />
             </AnimatedSection>
             <div className="about-columns">
-              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair, full-stack web developer in Casablanca" /></figure>
+              <figure className="identity-photo"><Image src={getAssetPath("/harit-ennair.webp")} width={800} height={1000} alt="Harit Ennair, full-stack web developer in Morocco" /></figure>
               <div className="about-story">
                 <AnimatedSection delay={0.1}>
                   <p className="about-lead">
@@ -73,8 +73,8 @@ export default function Home() {
                 </AnimatedSection>
                 <AnimatedSection delay={0.2} className="body-copy">
                   <p>
-                    I’m a full-stack web developer and YouCode graduate. My work
-                    spans interfaces and backend systems, with experience in Java,
+                    I’m a full-stack web developer in Morocco and a YouCode graduate.
+                    My work spans interfaces and backend systems, with experience in Java,
                     Spring Boot, Angular, Laravel, and React.
                   </p>
                   <p>
@@ -180,7 +180,7 @@ export default function Home() {
           <a href="#top">
             <BrandLockup>Harit Ennair<span>.</span></BrandLockup>
           </a>
-          <p>Full-Stack Web Developer · Casablanca</p>
+          <p>{profile.role} · {profile.location}</p>
           <a href="#top">Back to top</a>
         </div>
       </footer>

@@ -11,6 +11,7 @@ import { caseStudies } from "@/data/case-studies";
 import { profile, projects } from "@/data/portfolio";
 import { getAssetPath } from "@/lib/assets";
 import { projectJsonLd } from "@/lib/structured-data";
+import { getTranscript } from "@/lib/transcript";
 import styles from "./case-study.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
   const url = `/work/${slug}/`;
-  const description = `${project.description} Case study by ${profile.name}.`;
+  const description = `${project.description} Case study by ${profile.name}, ${profile.role.toLowerCase()} in ${profile.location}.`;
   return {
     title: project.seoTitle,
     description,
@@ -49,11 +50,12 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = projects[index];
   const study = caseStudies[slug];
   if (!project || !study) notFound();
+  const transcript = study.demo && getTranscript(study.demo.captions);
   const next = projects[(index + 1) % projects.length];
 
   return (
     <>
-      <JsonLd data={projectJsonLd(project)} />
+      <JsonLd data={projectJsonLd(project, study.demo, transcript)} />
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header">
         <div className={`wrap nav-layout ${styles.nav}`}>
@@ -109,6 +111,10 @@ export default async function CaseStudyPage({ params }: Props) {
               </video>
               <figcaption>{study.demo.caption}</figcaption>
             </figure>
+            <details className={styles.transcript}>
+              <summary>Read the transcript</summary>
+              <p>{transcript}</p>
+            </details>
             {study.shots && <div className={styles.shots}>
               {study.shots.map((shot) => (
                 <figure key={shot.src}>
@@ -167,7 +173,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <Link href="/"><BrandLockup>{profile.name}<span>.</span></BrandLockup></Link>
-          <p>{profile.role} · Casablanca</p>
+          <p>{profile.role} · {profile.location}</p>
           <a href={`mailto:${profile.email}`}>Get in touch</a>
         </div>
       </footer>

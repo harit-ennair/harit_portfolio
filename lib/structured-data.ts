@@ -1,4 +1,6 @@
-import { education, experience, profile, projects, skillGroups } from "@/data/portfolio";
+import type { CaseStudy } from "@/data/case-studies";
+import { faq } from "@/data/faq";
+import { education, experience, mainStack, profile, projects, skillGroups } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 
 const home = `${siteUrl}/`;
@@ -23,11 +25,19 @@ export function homeJsonLd() {
         url: home,
         image: `${siteUrl}/harit-ennair.webp`,
         email: `mailto:${profile.email}`,
-        address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
+        address: { "@type": "PostalAddress", addressCountry: "MA" },
+        hasOccupation: { "@type": "Occupation", name: profile.role, occupationLocation: { "@type": "Country", name: profile.location }, skills: mainStack.join(", ") },
         ...(currentJob && { worksFor: { "@type": "Organization", name: currentJob.company } }),
         alumniOf: { "@type": "EducationalOrganization", name: education[0].school },
         sameAs: [profile.github, profile.linkedin],
         knowsAbout: skillGroups.flatMap((group) => group.items),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${home}#faq`,
+        url: home,
+        isPartOf: { "@id": websiteId },
+        mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
       },
       {
         "@type": "ItemList",
@@ -38,7 +48,7 @@ export function homeJsonLd() {
   };
 }
 
-export function projectJsonLd(project: Project) {
+export function projectJsonLd(project: Project, demo?: CaseStudy["demo"], transcript?: string) {
   const url = `${siteUrl}/work/${project.slug}/`;
   return {
     "@context": "https://schema.org",
@@ -54,6 +64,19 @@ export function projectJsonLd(project: Project) {
         keywords: project.tags.join(", "),
         author: { "@type": "Person", "@id": personId, name: profile.name, url: home },
       },
+      ...(demo ? [{
+        "@type": "VideoObject",
+        "@id": `${url}#video`,
+        name: demo.label,
+        description: demo.caption,
+        thumbnailUrl: `${siteUrl}${demo.poster}`,
+        contentUrl: `${siteUrl}${demo.src}`,
+        uploadDate: "2026-12-29T17:00:00Z",
+        duration: demo.duration,
+        inLanguage: "en",
+        transcript,
+        author: { "@id": personId },
+      }] : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

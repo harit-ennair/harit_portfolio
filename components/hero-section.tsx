@@ -48,7 +48,7 @@ export function HeroSection() {
             <span>HARIT </span>
             <span>ENNAIR<em>.</em> </span>
           </span>
-          <span className="hero-role">{profile.role}</span>
+          <span className="hero-role">{profile.role} in {profile.location}</span>
         </h1>
         <p className="hero-lead">
           I build web applications from the database to the interface: REST APIs with Java and Spring Boot,
@@ -74,7 +74,6 @@ export function HeroSection() {
 
       <div className="hero-foot">
         <p className="hero-slogan">Thoughtful code. Meaningful experiences.</p>
-        <p>{profile.location}</p>
       </div>
     </section>
   );

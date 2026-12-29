@@ -1,5 +1,5 @@
 import { ArrowUpRight, Download } from "lucide-react";
-import { CasablancaClock } from "@/components/casablanca-clock";
+import { MoroccoClock } from "@/components/morocco-clock";
 import { profile } from "@/data/portfolio";
 import { getAssetPath } from "@/lib/assets";
 
@@ -19,7 +19,7 @@ export function ContactSection() {
             <li><a href={profile.github}><span>GitHub</span>{handle(profile.github)}<ArrowUpRight size={24} aria-hidden="true" /></a></li>
             <li><a href={profile.linkedin}><span>LinkedIn</span>{handle(profile.linkedin)}<ArrowUpRight size={24} aria-hidden="true" /></a></li>
           </ul>
-          <CasablancaClock />
+          <MoroccoClock />
         </div>
       </div>
     </section>

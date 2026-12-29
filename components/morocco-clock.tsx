@@ -13,8 +13,8 @@ function subscribe(onChange: () => void) {
   return () => clearInterval(timer);
 }
 
-/** Local time in Casablanca. The static page has no time, so the hands appear in the browser. */
-export function CasablancaClock() {
+/** Local time in Morocco. The static page has no time, so the hands appear in the browser. */
+export function MoroccoClock() {
   const time = useSyncExternalStore(subscribe, () => format.format(new Date()), () => "");
   const [hours, minutes] = time.split(":").map(Number);
 
@@ -33,7 +33,7 @@ export function CasablancaClock() {
         )}
         <circle cx="100" cy="100" r="6" fill="#ff4b16" />
       </svg>
-      <p><span>My local time in Casablanca</span><strong>{time || "--:--"}</strong></p>
+      <p><span>My local time in Morocco</span><strong>{time || "--:--"}</strong></p>
     </div>
   );
 }

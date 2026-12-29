@@ -3,8 +3,8 @@ import { bingVerification, googleVerification, siteUrl } from "@/lib/site";
 import { BackgroundGrid } from "@/components/background-grid";
 import "./globals.css";
 
-const title = "Harit Ennair | Full-Stack Web Developer in Casablanca";
-const description = "Harit Ennair is a full-stack web developer in Casablanca, Morocco, working with Java, Spring Boot, Angular, and Laravel.";
+const title = "Harit Ennair | Full-Stack Web Developer in Morocco";
+const description = "Harit Ennair is a full-stack web developer in Morocco, building web applications with Java, Spring Boot, Angular, and Laravel. See projects, demos, and contact details.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

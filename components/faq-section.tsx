@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AnimatedSection } from "@/components/animated-section";
 import { faq } from "@/data/faq";
 
@@ -30,7 +31,11 @@ export function FaqSection() {
                   </div>
                   <div className="faq-answer" id={answerId}>
                     <p>{item.answer}</p>
-                    {item.link && <a href={item.link.href}>{item.link.label}</a>}
+                    {item.links && (
+                      <div className="faq-links">
+                        {item.links.map(({ label, href }) => href.startsWith("/") ? <Link key={href} href={href}>{label}</Link> : <a key={href} href={href}>{label}</a>)}
+                      </div>
+                    )}
                   </div>
                 </article>
               </AnimatedSection>

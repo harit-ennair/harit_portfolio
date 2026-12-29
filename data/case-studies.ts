@@ -6,7 +6,7 @@ export type CaseStudy = {
   role: string[];
   /** What exists today. No usage or impact figures: none were measured. */
   result: string[];
-  demo?: { src: string; poster: string; captions: string; width: number; height: number; label: string; caption: string };
+  demo?: { src: string; poster: string; captions: string; duration: string; width: number; height: number; label: string; caption: string };
   shots?: Media[];
   facts: { value: string; label: string }[];
   flow: { title: string; text: string }[];
@@ -32,7 +32,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Every change goes through the same automated path, from tests to a Docker image.",
     ],
     demo: {
-      src: "/demos/supplychainx-walkthrough.mp4", poster: "/demos/supplychainx-walkthrough.webp", captions: "/demos/supplychainx-walkthrough.vtt", width: 1920, height: 1200,
+      src: "/demos/supplychainx-walkthrough.mp4", poster: "/demos/supplychainx-walkthrough.webp", captions: "/demos/supplychainx-walkthrough.vtt", duration: "PT1M32S", width: 1920, height: 1200,
       label: "Narrated walkthrough of the SupplyChainX API",
       caption: "1 minute 30, with sound: from the supplier to the delivery. The API has no interface of its own, so I send live requests from a small console made for this video.",
     },
@@ -73,7 +73,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Employees get their score as soon as they submit, and admins find it in the dashboard.",
     ],
     demo: {
-      src: "/demos/aptiv-walkthrough.mp4", poster: "/demos/aptiv-walkthrough.webp", captions: "/demos/aptiv-walkthrough.vtt", width: 1920, height: 1200,
+      src: "/demos/aptiv-walkthrough.mp4", poster: "/demos/aptiv-walkthrough.webp", captions: "/demos/aptiv-walkthrough.vtt", duration: "PT2M2S", width: 1920, height: 1200,
       label: "Narrated walkthrough of the Aptiv quiz application",
       caption: "2 minutes, with sound: taking a test, then every section of the admin dashboard. The narration is in English and the interface is in French.",
     },
@@ -117,7 +117,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Staff can see who is on site, review the attendance of an activity, and correct a status in one click.",
     ],
     demo: {
-      src: "/demos/inspire-walkthrough.mp4", poster: "/demos/inspire-walkthrough.webp", captions: "/demos/inspire-walkthrough.vtt", width: 1920, height: 1200,
+      src: "/demos/inspire-walkthrough.mp4", poster: "/demos/inspire-walkthrough.webp", captions: "/demos/inspire-walkthrough.vtt", duration: "PT1M54S", width: 1920, height: 1200,
       label: "Narrated walkthrough of the Inspire Environment application",
       caption: "2 minutes, with sound: the application as an admin, a staff member, and a student.",
     },

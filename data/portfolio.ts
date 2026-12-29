@@ -1,7 +1,7 @@
 export const profile = {
   name: "Harit Ennair",
   role: "Full-Stack Web Developer",
-  location: "Casablanca, Morocco",
+  location: "Morocco",
   email: "harit.enn@gmail.com",
   github: "https://github.com/harit-ennair",
   linkedin: "https://www.linkedin.com/in/harit-ennair/",

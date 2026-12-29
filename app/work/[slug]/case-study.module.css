@@ -82,5 +82,8 @@
 .media figure { margin: 0; }
 .media video, .media img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #171717; }
 .media figcaption, .note { margin-top: .75rem; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.transcript { margin-top: .75rem; }
+.transcript summary { width: fit-content; padding-block: .5rem; font-weight: 600; cursor: pointer; }
+.transcript p { max-width: 70ch; margin-top: .25rem; color: var(--muted); line-height: 1.6; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2.5rem); margin-top: clamp(1.5rem, 2.5vw, 2.5rem); }
 @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
