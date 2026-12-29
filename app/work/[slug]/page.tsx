@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CodeXml, Play } from "lucide-react";
 import { CaseMotion } from "@/components/case-motion";
 import { JsonLd } from "@/components/json-ld";
+import { BrandLockup } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { caseStudies } from "@/data/case-studies";
 import { profile, projects } from "@/data/portfolio";
@@ -57,7 +58,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <header className="site-header">
         <div className={`wrap nav-layout ${styles.nav}`}>
           <Link className="brand" href="/" aria-label={`${profile.name}, home`}>
-            HARIT<br />ENNAIR<span>.</span>
+            <BrandLockup />
           </Link>
           <Link className={styles.back} href="/#projects"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
           <ThemeToggle />
@@ -164,7 +165,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <Link href="/">{profile.name}<span>.</span></Link>
+          <Link href="/"><BrandLockup>{profile.name}<span>.</span></BrandLockup></Link>
           <p>{profile.role} · Casablanca</p>
           <a href={`mailto:${profile.email}`}>Get in touch</a>
         </div>

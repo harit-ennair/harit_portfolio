@@ -2039,3 +2039,20 @@ section.skills, .dark section.skills { background: transparent; }
   .faq-question { grid-template-columns: 1.8rem minmax(0, 1fr); gap: .55rem; }
   .faq-answer { padding-left: 2.35rem; }
 }
+
+/* Animated HE logo */
+.brand-lockup { display: inline-flex; align-items: center; gap: .7rem; }
+.site-footer .logo-mark { height: 1.25rem; }
+.logo-mark { height: 1.75rem; width: auto; flex: none; fill: var(--orange); }
+@media (prefers-reduced-motion: no-preference) {
+  .logo-mark rect { transform-box: fill-box; animation: logo-draw-x .45s cubic-bezier(.23, 1, .32, 1) both; }
+  .logo-mark .logo-up { transform-origin: bottom; animation-name: logo-draw-y; }
+  .logo-mark .logo-down { transform-origin: top; animation-name: logo-draw-y; animation-delay: .1s; }
+  .logo-mark .logo-across { transform-origin: left; }
+  .logo-mark rect:nth-child(3) { animation-delay: .25s; }
+  .logo-mark rect:nth-child(4) { animation-delay: .42s; }
+  .logo-mark rect:nth-child(5) { animation-delay: .5s; }
+  .logo-mark rect:nth-child(6) { animation-delay: .58s; }
+}
+@keyframes logo-draw-x { from { transform: scaleX(0); } }
+@keyframes logo-draw-y { from { transform: scaleY(0); } }

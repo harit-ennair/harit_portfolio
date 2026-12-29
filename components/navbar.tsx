@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, AnimatePresence, LayoutGroup } from "motion/react";
 import { Mail } from "lucide-react";
+import { BrandLockup } from "@/components/logo-mark";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { navigation, profile } from "@/data/portfolio";
@@ -67,9 +68,7 @@ export function Navbar() {
           aria-label="Harit Ennair, home"
           onClick={scrollToTop}
         >
-          HARIT
-          <br />
-          ENNAIR<span>.</span>
+          <BrandLockup />
         </a>
 
         <LayoutGroup>

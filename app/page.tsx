@@ -10,6 +10,7 @@ import { AnimatedTimeline } from "@/components/animated-timeline";
 import { SkillBadges } from "@/components/skill-badges";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
+import { BrandLockup } from "@/components/logo-mark";
 import { ContactSection } from "@/components/contact-section";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { EducationGallery } from "@/components/education-gallery";
@@ -164,7 +165,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <a href="#top">
-            Harit Ennair<span>.</span>
+            <BrandLockup>Harit Ennair<span>.</span></BrandLockup>
           </a>
           <p>Full-Stack Web Developer · Casablanca</p>
           <a href="#top">Back to top</a>
