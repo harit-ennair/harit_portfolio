@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { refreshScroll } from "@/lib/scroll";
 
 export function MotionDirector() {
   useEffect(() => {
@@ -47,7 +48,7 @@ export function MotionDirector() {
         .from(".closing-clock", {clipPath: "inset(0 0 100% 0)"}, .25)
         .call(() => document.querySelector(".closing-clock")?.classList.add("clock-sweep"), undefined, .45);
       let live = true;
-      document.fonts.ready.then(() => { if (live) ScrollTrigger.refresh(); });
+      document.fonts.ready.then(() => { if (live) refreshScroll(); });
       return () => {
         live = false;
       };

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { refreshScroll } from "@/lib/scroll";
 
 /** Scroll motion for the case study pages. The first screen is animated in CSS so it never flashes. */
 export function CaseMotion() {
@@ -23,7 +24,7 @@ export function CaseMotion() {
         gsap.from(figure, { ...entrance, duration: .9, clipPath: "inset(0% 0% 100% 0%)", clearProps: "clipPath", scrollTrigger: { trigger: figure, start: "top 85%", once: true } });
       }
       let live = true;
-      document.fonts.ready.then(() => { if (live) ScrollTrigger.refresh(); });
+      document.fonts.ready.then(() => { if (live) refreshScroll(); });
       return () => { live = false; };
     });
     return () => media.revert();
