@@ -1,14 +1,19 @@
 import { getAssetPath } from "@/lib/assets";
 
-export type EducationPhoto = { src: string; alt: string };
+/** One item of a gallery. For a video, `src` is its poster image. */
+export type EducationPhoto = { src: string; thumb: string; alt: string; video?: { src: string; length: string } };
 
-const photos = (folder: string, descriptions: string[]): EducationPhoto[] =>
-  descriptions.map((alt, index) => ({
-    src: getAssetPath(`/education/${folder}/${String(index + 1).padStart(2, "0")}.webp`),
-    alt,
-  }));
+const item = (folder: string, name: string, alt: string): EducationPhoto => ({
+  src: getAssetPath(`/education/${folder}/${name}.webp`),
+  thumb: getAssetPath(`/education/${folder}/thumbs/${name}.webp`),
+  alt,
+});
 
-export const educationPhotos = [
+const photos = (folder: string, descriptions: string[]) =>
+  descriptions.map((alt, index) => item(folder, String(index + 1).padStart(2, "0"), alt));
+
+/** A video, when there is one, comes first. The translations follow the same order. */
+export const educationPhotos: EducationPhoto[][] = [
   photos("youcode", [
     "A large group gathered for a YouCode event",
     "YouCode students working at laptops in a classroom",
@@ -17,7 +22,12 @@ export const educationPhotos = [
     "An audience watching a presentation at a YouCode event",
     "Harit working on a laptop during a YouCode session",
   ]),
-  photos("cultur-ed", [
+  [
+    {
+      ...item("cultur-ed", "nkoon", "The Nkoon program in Youssoufia, 2022 to 2024: debates, workshops, visits, and live shows"),
+      video: { src: getAssetPath("/education/cultur-ed/nkoon.mp4"), length: "3:00" },
+    },
+    ...photos("cultur-ed", [
     "Participants working together around a table of colorful materials",
     "Participants drawing and writing during a classroom workshop",
     "A group collaborating around a table during a creative workshop",
@@ -34,5 +44,6 @@ export const educationPhotos = [
     "Participants seated and working in a colorful classroom",
     "Speakers on stage in an auditorium",
     "Participants gathered outdoors beside an exhibition display",
-  ]),
+    ]),
+  ],
 ];

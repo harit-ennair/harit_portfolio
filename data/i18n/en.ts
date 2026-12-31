@@ -41,7 +41,7 @@ export const ui = {
   },
   gallery: {
     group: "{title} photo gallery", browse: "Browse {count} photos", view: "View photo {number}: {alt}", all: "View all {count} photos",
-    photos: "{title} photos", close: "Close photo viewer", previous: "Previous photo", next: "Next photo",
+    photos: "{title} photos", close: "Close gallery", previous: "Previous", next: "Next", watch: "Watch the video",
   },
   faq: { rail: ["Questions", "05 / FAQ"], heading: ["QUICK", "ANSWERS."] },
   contact: { rail: ["Contact", "06 / Contact"], heading: ["LET’S BUILD", "SOMETHING TOGETHER."], email: "Email", cv: "CV", download: "Download PDF", clock: "My local time in Morocco" },

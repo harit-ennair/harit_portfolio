@@ -43,7 +43,7 @@ export const fr: Translation = {
     },
     gallery: {
       group: "Galerie photos : {title}", browse: "Parcourir les {count} photos", view: "Voir la photo {number} : {alt}", all: "Voir les {count} photos",
-      photos: "Photos : {title}", close: "Fermer la galerie", previous: "Photo précédente", next: "Photo suivante",
+      photos: "Photos : {title}", close: "Fermer la galerie", previous: "Précédent", next: "Suivant", watch: "Regarder la vidéo",
     },
     faq: { rail: ["Questions", "05 / FAQ"], heading: ["RÉPONSES", "RAPIDES."] },
     contact: { rail: ["Contact", "06 / Contact"], heading: ["CONSTRUISONS", "QUELQUE CHOSE ENSEMBLE."], email: "E-mail", cv: "CV", download: "Télécharger le PDF", clock: "Heure locale au Maroc" },
@@ -82,6 +82,7 @@ export const fr: Translation = {
       "Harit travaillant sur un ordinateur portable pendant une session à YouCode",
     ],
     [
+      "Le programme Nkoon à Youssoufia, de 2022 à 2024 : débats, ateliers, visites et spectacles",
       "Des participants travaillant ensemble autour d’une table de matériaux colorés",
       "Des participants dessinant et écrivant pendant un atelier en classe",
       "Un groupe collaborant autour d’une table pendant un atelier créatif",
